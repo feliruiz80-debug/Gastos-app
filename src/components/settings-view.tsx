@@ -4,6 +4,7 @@ import { useRef } from "react";
 import type { Currency } from "@/lib/money";
 import { CurrencyToggle } from "./currency-toggle";
 import { ThemeToggle } from "./theme-toggle";
+import { SettingsUpdateButton } from "./update-button";
 
 type SettingsViewProps = {
   syncing: boolean;
@@ -53,6 +54,10 @@ export function SettingsView(props: SettingsViewProps) {
         <SettingButton title="Exportar respaldo" detail="Descarga un JSON con todo" onClick={props.onExport} />
         <SettingButton title="Importar respaldo" detail="Reemplaza los datos de este navegador" onClick={() => fileRef.current?.click()} />
         <SettingButton title="Cargar ejemplos" detail="Movimientos de muestra para ver la app" onClick={props.onSeed} />
+      </section>
+
+      <section className="mt-4">
+        <SettingsUpdateButton />
       </section>
 
       <section className="glass mt-4 space-y-2 rounded-3xl p-5">
