@@ -34,7 +34,6 @@ export function SettingsView(props: SettingsViewProps) {
       </section>
 
       <section className="mt-4 grid gap-3 sm:grid-cols-2">
-        <SettingsUpdateButton />
         <SettingButton title="Categorías" detail="Nombres, colores y presupuesto mensual" onClick={props.onOpenCategories} />
         <SettingButton title="Cuentas" detail="Efectivo, banco, Mercado Pago y saldos iniciales" onClick={props.onOpenAccounts} />
         <SettingButton
@@ -55,6 +54,10 @@ export function SettingsView(props: SettingsViewProps) {
         <button type="button" onClick={props.onReset} className="block w-full rounded-2xl px-3 py-3 text-left text-sm text-expense hover:bg-paper/70">
           Restablecer app
         </button>
+      </section>
+
+      <section className="mt-4">
+        <SettingsUpdateButton />
       </section>
 
       <input
