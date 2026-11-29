@@ -1,10 +1,13 @@
 "use client";
 
 import { useRef } from "react";
+import type { Currency } from "@/lib/money";
+import { CurrencyToggle } from "./currency-toggle";
 import { ThemeToggle } from "./theme-toggle";
 
 type SettingsViewProps = {
   syncing: boolean;
+  onCurrencyChange: (currency: Currency) => void;
   onOpenCategories: () => void;
   onOpenAccounts: () => void;
   onSync: () => void;
@@ -29,6 +32,13 @@ export function SettingsView(props: SettingsViewProps) {
         <h2 className="font-display text-2xl tracking-tight">Apariencia</h2>
         <div className="mt-4">
           <ThemeToggle />
+        </div>
+        <div className="mt-5">
+          <p className="text-sm text-muted">Moneda</p>
+          <div className="mt-2">
+            <CurrencyToggle onChange={props.onCurrencyChange} />
+          </div>
+          <p className="mt-2 text-sm text-muted">Cambia el símbolo al mostrar montos. No convierte los valores.</p>
         </div>
       </section>
 

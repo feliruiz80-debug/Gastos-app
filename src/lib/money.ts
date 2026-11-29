@@ -1,23 +1,82 @@
 import type { TxType } from "./types";
 
-const moneyFormat = new Intl.NumberFormat("es-AR", {
-  style: "currency",
-  currency: "ARS",
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
+export type Currency = "ARS" | "USD" | "EUR";
+
+export const CURRENCIES: { id: Currency; label: string; hint: string }[] = [
+  { id: "ARS", label: "Pesos", hint: "ARS" },
+  { id: "USD", label: "Dólares", hint: "USD" },
+  { id: "EUR", label: "Euros", hint: "EUR" },
+];
+
+const STORAGE_KEY = "gastos-moneda";
+
+const LOCALE: Record<Currency, string> = {
+  ARS: "es-AR",
+  USD: "en-US",
+  EUR: "es-ES",
+};
+
+let activeCurrency: Currency = "ARS";
+
+const formatters = new Map<Currency, Intl.NumberFormat>();
+
+function moneyFormatter(currency: Currency): Intl.NumberFormat {
+  let formatter = formatters.get(currency);
+  if (!formatter) {
+    formatter = new Intl.NumberFormat(LOCALE[currency], {
+      style: "currency",
+      currency,
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+    formatters.set(currency, formatter);
+  }
+  return formatter;
+}
 
 const inputFormat = new Intl.NumberFormat("es-AR", {
   minimumFractionDigits: 0,
   maximumFractionDigits: 2,
 });
 
-export function formatMoney(value: number): string {
-  return moneyFormat.format(value);
+export function isCurrency(value: unknown): value is Currency {
+  return value === "ARS" || value === "USD" || value === "EUR";
 }
 
-export function formatSigned(type: TxType, amount: number): string {
-  const formatted = formatMoney(amount);
+export function getCurrency(): Currency {
+  return activeCurrency;
+}
+
+export function setCurrency(currency: Currency): void {
+  activeCurrency = currency;
+  if (typeof localStorage === "undefined") return;
+  try {
+    localStorage.setItem(STORAGE_KEY, currency);
+  } catch {
+    /* la moneda igual aplica en esta visita */
+  }
+}
+
+export function loadCurrency(): Currency {
+  if (typeof localStorage === "undefined") return activeCurrency;
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (isCurrency(raw)) {
+      activeCurrency = raw;
+      return raw;
+    }
+  } catch {
+    /* queda el valor en memoria */
+  }
+  return activeCurrency;
+}
+
+export function formatMoney(value: number, currency: Currency = activeCurrency): string {
+  return moneyFormatter(currency).format(value);
+}
+
+export function formatSigned(type: TxType, amount: number, currency: Currency = activeCurrency): string {
+  const formatted = formatMoney(amount, currency);
   return type === "expense" ? `−${formatted}` : `+${formatted}`;
 }
 

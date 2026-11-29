@@ -6,7 +6,7 @@ import { positionValue } from "@/lib/market";
 import { dateInMonth, defaultDateForMonth, formatMonth, lastMonths, toISODate } from "@/lib/dates";
 import { emptyData } from "@/lib/defaults";
 import { mergeSheet } from "@/lib/mergeSheet";
-import { amountToInput } from "@/lib/money";
+import { amountToInput, loadCurrency, setCurrency, type Currency } from "@/lib/money";
 import { applySeed } from "@/lib/seed";
 import type { SheetPayload } from "@/lib/sheets";
 import {
@@ -60,13 +60,22 @@ export function ExpenseApp() {
   const [tab, setTab] = useState<AppTab>("home");
   const [flow, setFlow] = useState<"income" | "expense" | null>(null);
   const [accountPanelId, setAccountPanelId] = useState<string | null>(null);
+  const [currency, setCurrencyState] = useState<Currency>("ARS");
   const dataRef = useRef<AppData | null>(data);
   dataRef.current = data;
 
   useEffect(() => {
+    const nextCurrency = loadCurrency();
+    setCurrency(nextCurrency);
+    setCurrencyState(nextCurrency);
     setData(loadData());
     setMonth(toISODate(new Date()).slice(0, 7));
   }, []);
+
+  function changeCurrency(next: Currency) {
+    setCurrency(next);
+    setCurrencyState(next);
+  }
 
   useEffect(() => {
     if (!toast) return;
@@ -492,7 +501,7 @@ export function ExpenseApp() {
   const panelFlow = panelAccount ? accountFlow(period, panelAccount.id) : null;
 
   return (
-    <>
+    <div className="contents" data-currency={currency}>
       <UpdateCartel />
       {tab === "home" ? (
       <Dashboard
@@ -562,6 +571,7 @@ export function ExpenseApp() {
       {tab === "settings" ? (
         <SettingsView
           syncing={syncing}
+          onCurrencyChange={changeCurrency}
           onOpenCategories={() => setCategoriesOpen(true)}
           onOpenAccounts={() => setAccountsOpen(true)}
           onSync={() => void syncSheet()}
@@ -694,7 +704,7 @@ export function ExpenseApp() {
           {toast}
         </div>
       ) : null}
-    </>
+    </div>
   );
 }
 

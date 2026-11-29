@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { formatMoney, parseAmount, parseBudget, parseSignedAmount, parseUnits } from "./money";
+import { formatMoney, formatSigned, parseAmount, parseBudget, parseSignedAmount, parseUnits, setCurrency } from "./money";
 
 describe("parseAmount", () => {
   it("lee enteros y miles con punto", () => {
@@ -49,7 +49,16 @@ describe("presupuestos y saldos", () => {
 });
 
 describe("formatMoney", () => {
-  it("usa el formato de pesos argentinos", () => {
-    assert.match(formatMoney(12500.5), /12\.500,50/);
+  it("formatea pesos, dólares y euros", () => {
+    assert.match(formatMoney(12500.5, "ARS"), /12\.500,50/);
+    assert.match(formatMoney(12500.5, "USD"), /12,500\.50/);
+    assert.match(formatMoney(12500.5, "EUR"), /12\.500,50/);
+  });
+
+  it("respeta la moneda activa al firmar montos", () => {
+    setCurrency("USD");
+    assert.match(formatSigned("income", 10), /\+/);
+    assert.match(formatSigned("expense", 10), /−/);
+    setCurrency("ARS");
   });
 });

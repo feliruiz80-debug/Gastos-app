@@ -13,7 +13,7 @@ const themeScript = `(function(){try{var t=localStorage.getItem("gastos-tema");i
 
 export const metadata: Metadata = {
   title: "Money Manager",
-  description: "Ingresos, gastos, cuentas y presupuestos personales en pesos.",
+  description: "Ingresos, gastos, cuentas y presupuestos personales en pesos, dólares o euros.",
   applicationName: "Money Manager",
   appleWebApp: {
     capable: true,
