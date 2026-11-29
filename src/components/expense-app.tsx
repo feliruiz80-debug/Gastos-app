@@ -21,10 +21,17 @@ import {
   monthSeries,
   sumAmount,
 } from "@/lib/stats";
+import {
+  fetchSession,
+  logoutAccount,
+  pushCloudData,
+  type AccountUser,
+} from "@/lib/account-client";
 import { loadData, saveData } from "@/lib/storage";
 import type { Account, AppData, Category, FixedExpense, Investment, Transaction, TxType } from "@/lib/types";
 import { AccountPanel } from "./account-panel";
 import { AccountsDialog } from "./accounts-dialog";
+import { AuthScreen } from "./auth-screen";
 import { BottomNav, type AppTab } from "./bottom-nav";
 import { CategoryDialog } from "./category-dialog";
 import { Dashboard } from "./dashboard";
@@ -61,15 +68,43 @@ export function ExpenseApp() {
   const [flow, setFlow] = useState<"income" | "expense" | null>(null);
   const [accountPanelId, setAccountPanelId] = useState<string | null>(null);
   const [currency, setCurrencyState] = useState<Currency>("ARS");
+  const [user, setUser] = useState<AccountUser | null>(null);
+  const [authChecked, setAuthChecked] = useState(false);
+  const [localBootstrap, setLocalBootstrap] = useState<AppData | null>(null);
+  const [cloudBusy, setCloudBusy] = useState(false);
   const dataRef = useRef<AppData | null>(data);
   dataRef.current = data;
+  const cloudTimer = useRef<number | null>(null);
 
   useEffect(() => {
     const nextCurrency = loadCurrency();
     setCurrency(nextCurrency);
     setCurrencyState(nextCurrency);
-    setData(loadData());
     setMonth(toISODate(new Date()).slice(0, 7));
+    const local = loadData();
+    setLocalBootstrap(local);
+
+    let cancelled = false;
+    void (async () => {
+      try {
+        const session = await fetchSession();
+        if (cancelled) return;
+        if (session.user) {
+          setUser(session.user);
+          const cloud = session.data ?? local;
+          setData(cloud);
+          saveData(cloud);
+        }
+      } catch {
+        /* sin sesión: se muestra el login */
+      } finally {
+        if (!cancelled) setAuthChecked(true);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   function changeCurrency(next: Currency) {
@@ -83,7 +118,29 @@ export function ExpenseApp() {
     return () => window.clearTimeout(timeout);
   }, [toast]);
 
-  if (!data || !month) return <Skeleton />;
+  useEffect(() => {
+    return () => {
+      if (cloudTimer.current) window.clearTimeout(cloudTimer.current);
+    };
+  }, []);
+
+  if (!authChecked || !month) return <Skeleton />;
+
+  if (!user) {
+    return (
+      <AuthScreen
+        localData={localBootstrap ?? emptyData()}
+        onAuthenticated={(nextUser, nextData) => {
+          setUser(nextUser);
+          setData(nextData);
+          saveData(nextData);
+          showToast(`Hola, ${nextUser.email}`);
+        }}
+      />
+    );
+  }
+
+  if (!data) return <Skeleton />;
 
   const period = scope === "month" ? inMonth(data.transactions, month) : data.transactions;
   const filtered = period.filter((transaction) => {
@@ -116,13 +173,36 @@ export function ExpenseApp() {
     return map;
   }, {});
 
+  function showToast(message: string) {
+    setToast(message);
+  }
+
+  function scheduleCloudSave(next: AppData) {
+    if (cloudTimer.current) window.clearTimeout(cloudTimer.current);
+    cloudTimer.current = window.setTimeout(() => {
+      setCloudBusy(true);
+      void pushCloudData(next)
+        .catch(() => showToast("No se pudo guardar en la nube"))
+        .finally(() => setCloudBusy(false));
+    }, 700);
+  }
+
   function commit(next: AppData) {
     setData(next);
     saveData(next);
+    scheduleCloudSave(next);
   }
 
-  function showToast(message: string) {
-    setToast(message);
+  async function handleLogout() {
+    try {
+      await logoutAccount();
+    } catch {
+      /* igual cortamos la sesión local */
+    }
+    if (cloudTimer.current) window.clearTimeout(cloudTimer.current);
+    setUser(null);
+    setLocalBootstrap(dataRef.current ?? loadData());
+    showToast("Sesión cerrada");
   }
 
   function openNew(type: TxType) {
@@ -571,6 +651,8 @@ export function ExpenseApp() {
       {tab === "settings" ? (
         <SettingsView
           syncing={syncing}
+          cloudBusy={cloudBusy}
+          accountEmail={user.email}
           onCurrencyChange={changeCurrency}
           onOpenCategories={() => setCategoriesOpen(true)}
           onOpenAccounts={() => setAccountsOpen(true)}
@@ -578,6 +660,7 @@ export function ExpenseApp() {
           onExport={exportBackup}
           onImport={(file) => void importBackup(file)}
           onSeed={askSeed}
+          onLogout={() => void handleLogout()}
           onClear={() =>
             setConfirm({
               title: "Borrar movimientos",

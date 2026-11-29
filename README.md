@@ -10,8 +10,11 @@ App personal para anotar ingresos, gastos y pases entre cuentas, ver el saldo de
 - Saldo de cada cuenta, con saldo inicial.
 - Historial con búsqueda y filtro por mes, tipo y cuenta.
 - Gráfico de los últimos 6 meses.
-- Los datos quedan en el navegador. Se pueden exportar e importar en JSON.
+- Cuenta con email y contraseña: los datos se guardan en la nube y se recuperan en otro dispositivo.
+- También quedan en el navegador como caché. Se pueden exportar e importar en JSON.
 - Se puede traer lo cargado en la [hoja pública](https://docs.google.com/spreadsheets/d/18TgchNsA-EMDeGPJdAB3WffqJ02viOL6/edit?gid=1335016283#gid=1335016283).
+
+Para producción en Vercel hace falta `DATABASE_URL` (Postgres, por ejemplo Neon) y `AUTH_SECRET` (un string largo al azar). El build corre `npm run migrate`.
 
 ## Cómo usarla
 
