@@ -8,6 +8,8 @@ import { SettingsUpdateButton } from "./update-button";
 
 type SettingsViewProps = {
   syncing: boolean;
+  cloudBusy: boolean;
+  accountEmail: string;
   onCurrencyChange: (currency: Currency) => void;
   onOpenCategories: () => void;
   onOpenAccounts: () => void;
@@ -15,6 +17,7 @@ type SettingsViewProps = {
   onExport: () => void;
   onImport: (file: File) => void;
   onSeed: () => void;
+  onLogout: () => void;
   onClear: () => void;
   onReset: () => void;
 };
@@ -30,6 +33,21 @@ export function SettingsView(props: SettingsViewProps) {
       </header>
 
       <section className="glass mt-6 rounded-3xl p-5">
+        <h2 className="font-display text-2xl tracking-tight">Cuenta</h2>
+        <p className="mt-2 text-sm text-muted">{props.accountEmail}</p>
+        <p className="mt-1 text-sm text-muted">
+          {props.cloudBusy ? "Guardando en la nube…" : "Tus datos se sincronizan con tu usuario."}
+        </p>
+        <button
+          type="button"
+          onClick={props.onLogout}
+          className="mt-4 rounded-full border border-line px-4 py-2 text-sm font-medium hover:bg-paper/70"
+        >
+          Cerrar sesión
+        </button>
+      </section>
+
+      <section className="glass mt-4 rounded-3xl p-5">
         <h2 className="font-display text-2xl tracking-tight">Apariencia</h2>
         <div className="mt-4">
           <ThemeToggle />
