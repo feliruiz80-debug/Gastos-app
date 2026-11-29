@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { ThemeToggle } from "./theme-toggle";
+import { SettingsUpdateButton } from "./update-button";
 
 type SettingsViewProps = {
   syncing: boolean;
@@ -33,6 +34,7 @@ export function SettingsView(props: SettingsViewProps) {
       </section>
 
       <section className="mt-4 grid gap-3 sm:grid-cols-2">
+        <SettingsUpdateButton />
         <SettingButton title="Categorías" detail="Nombres, colores y presupuesto mensual" onClick={props.onOpenCategories} />
         <SettingButton title="Cuentas" detail="Efectivo, banco, Mercado Pago y saldos iniciales" onClick={props.onOpenAccounts} />
         <SettingButton

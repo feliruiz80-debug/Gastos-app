@@ -12,7 +12,7 @@ async function remoteVersion(): Promise<string | null> {
   return typeof body.version === "string" ? body.version : null;
 }
 
-function reloadApp() {
+export function reloadApp() {
   const url = new URL(window.location.href);
   url.searchParams.set("v", Date.now().toString());
   window.location.replace(url.toString());
@@ -59,6 +59,19 @@ export function UpdateCartel() {
         </button>
       </div>
     </div>
+  );
+}
+
+export function SettingsUpdateButton() {
+  const available = useUpdateAvailable();
+
+  return (
+    <button type="button" onClick={reloadApp} className="glass rounded-3xl p-5 text-left">
+      <span className="block font-medium">Actualizar</span>
+      <span className="mt-1 block text-sm text-muted">
+        {available ? "Hay código nuevo — tocá para cargarlo" : "Recarga la app con el código más reciente"}
+      </span>
+    </button>
   );
 }
 
