@@ -66,12 +66,21 @@ export function SettingsUpdateButton() {
   const available = useUpdateAvailable();
 
   return (
-    <button type="button" onClick={reloadApp} className="glass rounded-3xl p-5 text-left">
-      <span className="block font-medium">Actualizar</span>
-      <span className="mt-1 block text-sm text-muted">
-        {available ? "Hay código nuevo — tocá para cargarlo" : "Recarga la app con el código más reciente"}
-      </span>
-    </button>
+    <div className="glass flex flex-wrap items-center justify-between gap-3 rounded-3xl px-5 py-4">
+      <div>
+        <p className="font-medium">Actualizar app</p>
+        <p className="mt-1 text-sm text-muted">
+          {available ? "Hay código nuevo — tocá para cargarlo" : "Recarga la app con el código más reciente"}
+        </p>
+      </div>
+      <button
+        type="button"
+        onClick={reloadApp}
+        className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper"
+      >
+        Actualizar
+      </button>
+    </div>
   );
 }
 

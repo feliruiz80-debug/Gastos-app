@@ -46,6 +46,10 @@ export function SettingsView(props: SettingsViewProps) {
         <SettingButton title="Cargar ejemplos" detail="Movimientos de muestra para ver la app" onClick={props.onSeed} />
       </section>
 
+      <section className="mt-4">
+        <SettingsUpdateButton />
+      </section>
+
       <section className="glass mt-4 space-y-2 rounded-3xl p-5">
         <h2 className="font-display text-2xl tracking-tight">Datos</h2>
         <button type="button" onClick={props.onClear} className="block w-full rounded-2xl px-3 py-3 text-left text-sm hover:bg-paper/70">
@@ -54,10 +58,6 @@ export function SettingsView(props: SettingsViewProps) {
         <button type="button" onClick={props.onReset} className="block w-full rounded-2xl px-3 py-3 text-left text-sm text-expense hover:bg-paper/70">
           Restablecer app
         </button>
-      </section>
-
-      <section className="mt-4">
-        <SettingsUpdateButton />
       </section>
 
       <input
