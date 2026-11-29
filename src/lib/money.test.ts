@@ -49,16 +49,17 @@ describe("presupuestos y saldos", () => {
 });
 
 describe("formatMoney", () => {
-  it("formatea pesos, dólares y euros", () => {
-    assert.match(formatMoney(12500.5, "ARS"), /12\.500,50/);
-    assert.match(formatMoney(12500.5, "USD"), /12,500\.50/);
-    assert.match(formatMoney(12500.5, "EUR"), /12\.500,50/);
+  it("pone el signo adelante en pesos, dólares y euros", () => {
+    assert.equal(formatMoney(12500.5, "ARS"), "$\u00a012.500,50");
+    assert.equal(formatMoney(12500.5, "USD"), "US$\u00a012,500.50");
+    assert.equal(formatMoney(12500.5, "EUR"), "€\u00a012.500,50");
   });
 
   it("respeta la moneda activa al firmar montos", () => {
     setCurrency("USD");
-    assert.match(formatSigned("income", 10), /\+/);
-    assert.match(formatSigned("expense", 10), /−/);
+    assert.match(formatSigned("income", 10), /^\+US\$/);
+    assert.match(formatSigned("expense", 10), /^−US\$/);
     setCurrency("ARS");
+    assert.match(formatSigned("income", 10), /^\+\$/);
   });
 });

@@ -22,7 +22,7 @@ export function CurrencyToggle({ onChange }: CurrencyToggleProps) {
 
   return (
     <div className="inline-flex flex-wrap rounded-full border border-line bg-card p-1 shadow-[var(--shadow)]" role="group" aria-label="Moneda">
-      {CURRENCIES.map(({ id, label }) => (
+      {CURRENCIES.map(({ id, label, symbol }) => (
         <button
           key={id}
           type="button"
@@ -32,7 +32,7 @@ export function CurrencyToggle({ onChange }: CurrencyToggleProps) {
             currency === id ? "bg-ink text-paper" : "text-muted"
           }`}
         >
-          {label}
+          <span aria-hidden="true">{symbol}</span> {label}
         </button>
       ))}
     </div>

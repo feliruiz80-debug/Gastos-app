@@ -2,10 +2,10 @@ import type { TxType } from "./types";
 
 export type Currency = "ARS" | "USD" | "EUR";
 
-export const CURRENCIES: { id: Currency; label: string; hint: string }[] = [
-  { id: "ARS", label: "Pesos", hint: "ARS" },
-  { id: "USD", label: "Dólares", hint: "USD" },
-  { id: "EUR", label: "Euros", hint: "EUR" },
+export const CURRENCIES: { id: Currency; label: string; hint: string; symbol: string }[] = [
+  { id: "ARS", label: "Pesos", hint: "ARS", symbol: "$" },
+  { id: "USD", label: "Dólares", hint: "USD", symbol: "US$" },
+  { id: "EUR", label: "Euros", hint: "EUR", symbol: "€" },
 ];
 
 const STORAGE_KEY = "gastos-moneda";
@@ -16,22 +16,30 @@ const LOCALE: Record<Currency, string> = {
   EUR: "es-ES",
 };
 
+const SYMBOL: Record<Currency, string> = {
+  ARS: "$",
+  USD: "US$",
+  EUR: "€",
+};
+
 let activeCurrency: Currency = "ARS";
 
 const formatters = new Map<Currency, Intl.NumberFormat>();
 
-function moneyFormatter(currency: Currency): Intl.NumberFormat {
+function numberFormatter(currency: Currency): Intl.NumberFormat {
   let formatter = formatters.get(currency);
   if (!formatter) {
     formatter = new Intl.NumberFormat(LOCALE[currency], {
-      style: "currency",
-      currency,
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     });
     formatters.set(currency, formatter);
   }
   return formatter;
+}
+
+export function currencySymbol(currency: Currency = activeCurrency): string {
+  return SYMBOL[currency];
 }
 
 const inputFormat = new Intl.NumberFormat("es-AR", {
@@ -72,7 +80,7 @@ export function loadCurrency(): Currency {
 }
 
 export function formatMoney(value: number, currency: Currency = activeCurrency): string {
-  return moneyFormatter(currency).format(value);
+  return `${SYMBOL[currency]}\u00a0${numberFormatter(currency).format(value)}`;
 }
 
 export function formatSigned(type: TxType, amount: number, currency: Currency = activeCurrency): string {
