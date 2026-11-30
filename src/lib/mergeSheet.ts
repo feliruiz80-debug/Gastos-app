@@ -122,7 +122,7 @@ export function mergeSheet(data: AppData, payload: SheetPayload, now = new Date(
     categories,
     accounts,
     transactions,
-    investments: data.investments ?? [],
     fixedExpenses: data.fixedExpenses ?? [],
+    savings: data.savings ?? [],
   };
 }

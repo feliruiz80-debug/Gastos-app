@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { sanitizeData, toBackup } from "@/lib/backup";
-import { positionValue } from "@/lib/market";
 import { dateInMonth, defaultDateForMonth, formatMonth, lastMonths, toISODate } from "@/lib/dates";
 import { emptyData } from "@/lib/defaults";
 import { mergeSheet } from "@/lib/mergeSheet";
@@ -23,7 +22,7 @@ import {
 } from "@/lib/stats";
 import { fetchSession, pushCloudData, type AccountUser } from "@/lib/account-client";
 import { loadData, saveData } from "@/lib/storage";
-import type { Account, AppData, Category, FixedExpense, Investment, Transaction, TxType } from "@/lib/types";
+import type { Account, AppData, Category, FixedExpense, SavingsEntry, Transaction, TxType } from "@/lib/types";
 import { AccountPanel } from "./account-panel";
 import { AccountsDialog } from "./accounts-dialog";
 import { BottomNav, type AppTab } from "./bottom-nav";
@@ -31,8 +30,8 @@ import { CategoryDialog } from "./category-dialog";
 import { Dashboard } from "./dashboard";
 import { FixedExpensesView } from "./fixed-expenses-view";
 import { FlowPanel } from "./flow-panel";
-import { InvestmentsView } from "./investments-view";
 import { Modal } from "./modal";
+import { SavingsView } from "./savings-view";
 import { SettingsView } from "./settings-view";
 import { TransactionDialog, type Draft } from "./transaction-dialog";
 import { UpdateCartel } from "./update-button";
@@ -439,7 +438,7 @@ export function ExpenseApp() {
     }
     setConfirm({
       title: "Importar respaldo",
-      body: "Esto reemplaza categorías, cuentas, movimientos, inversiones y gastos fijos de este navegador.",
+      body: "Esto reemplaza categorías, cuentas, movimientos, ahorros y gastos fijos de este navegador.",
       confirmLabel: "Reemplazar",
       action: () => {
         commit(next);
@@ -468,52 +467,25 @@ export function ExpenseApp() {
     }
   }
 
-  function saveInvestment(investment: Investment): string | null {
+  function saveSavings(entry: SavingsEntry): string | null {
     if (!data) return "No se pudo guardar.";
-    const investments = data.investments ?? [];
-    const duplicate = investments.some(
-      (item) => item.id !== investment.id && item.name.toLowerCase() === investment.name.toLowerCase(),
-    );
-    if (duplicate) return "Ya existe una inversión con ese nombre.";
-    const exists = investments.some((item) => item.id === investment.id);
+    const list = data.savings ?? [];
+    if (list.length >= 240 && !list.some((item) => item.id === entry.id)) {
+      return "Llegaste al máximo de aportes de ahorro.";
+    }
+    const exists = list.some((item) => item.id === entry.id);
     commit({
       ...data,
-      investments: exists
-        ? investments.map((item) => (item.id === investment.id ? investment : item))
-        : [...investments, investment],
+      savings: exists ? list.map((item) => (item.id === entry.id ? entry : item)) : [...list, entry],
     });
-    showToast(exists ? "Inversión actualizada" : "Inversión guardada");
+    showToast(exists ? "Ahorro actualizado" : "Ahorro guardado");
     return null;
   }
 
-  function deleteInvestment(id: string) {
+  function deleteSavings(id: string) {
     if (!data) return;
-    commit({ ...data, investments: (data.investments ?? []).filter((item) => item.id !== id) });
-    showToast("Inversión eliminada");
-  }
-
-  function applyMarketQuotes(quotes: { symbol: string; resolvedSymbol?: string; priceArs: number }[]) {
-    const current = dataRef.current;
-    if (!current || quotes.length === 0) return 0;
-    const prices = new Map(
-      quotes.map((quote) => [
-        quote.symbol.toUpperCase(),
-        { priceArs: quote.priceArs, resolvedSymbol: (quote.resolvedSymbol || quote.symbol).toUpperCase() },
-      ]),
-    );
-    let updated = 0;
-    const investments = (current.investments ?? []).map((item) => {
-      if (!item.symbol || !item.units) return item;
-      const quote = prices.get(item.symbol.toUpperCase());
-      if (!quote) return item;
-      const currentValue = positionValue(item.units, quote.priceArs);
-      const symbol = quote.resolvedSymbol;
-      if (currentValue === item.currentValue && symbol === item.symbol) return item;
-      updated += 1;
-      return { ...item, symbol, currentValue };
-    });
-    if (updated > 0) commit({ ...current, investments });
-    return updated;
+    commit({ ...data, savings: (data.savings ?? []).filter((item) => item.id !== id) });
+    showToast("Ahorro eliminado");
   }
 
   function askSeed() {
@@ -612,12 +584,13 @@ export function ExpenseApp() {
           onOpenMonth={() => setTab("home")}
         />
       ) : null}
-      {tab === "investments" ? (
-        <InvestmentsView
-          investments={data.investments ?? []}
-          onSave={saveInvestment}
-          onDelete={deleteInvestment}
-          onApplyQuotes={applyMarketQuotes}
+      {tab === "savings" ? (
+        <SavingsView
+          month={month}
+          savings={data.savings ?? []}
+          onMonth={setMonth}
+          onSave={saveSavings}
+          onDelete={deleteSavings}
         />
       ) : null}
       {tab === "settings" ? (

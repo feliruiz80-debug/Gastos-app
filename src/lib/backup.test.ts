@@ -47,23 +47,24 @@ describe("respaldo", () => {
     assert.equal(sanitized?.transactions[0]?.accountId, sanitized?.accounts[0]?.id);
   });
 
-  it("conserva símbolo y cantidad, y completa las inversiones viejas", () => {
+  it("conserva aportes de ahorro y descarta inversiones viejas", () => {
     const sanitized = sanitizeData({
       categories: [{ id: "cat-super", name: "Supermercado", type: "expense", color: "#c4491d" }],
       transactions: [],
       investments: [
-        { id: "inv-1", name: "Galicia", kind: "acciones", invested: 1000, currentValue: 1200, note: "", symbol: "ggal.ba", units: 10 },
-        { id: "inv-2", name: "Plazo", kind: "plazo", invested: 5000, currentValue: 5200, note: "" },
-        { id: "inv-3", name: "Apple", kind: "cedear", invested: 2000, currentValue: 2400, note: "", symbol: "aapl.ba", units: 5 },
+        { id: "inv-1", name: "Galicia", kind: "acciones", invested: 1000, currentValue: 1200, note: "" },
+      ],
+      savings: [
+        { id: "sav-1", month: "2026-10", amount: 50000, note: "Sueldo", createdAt: "2026-10-31T12:00:00.000Z" },
+        { id: "sav-bad", month: "2026-13", amount: 10, note: "" },
+        { id: "sav-2", month: "2026-11", amount: 30000, note: "" },
       ],
     });
-    assert.equal(sanitized?.investments[0]?.symbol, "GGAL.BA");
-    assert.equal(sanitized?.investments[0]?.units, 10);
-    assert.equal(sanitized?.investments[1]?.symbol, "");
-    assert.equal(sanitized?.investments[1]?.units, 0);
-    assert.equal(sanitized?.investments[2]?.kind, "cedear");
-    assert.equal(sanitized?.investments[2]?.symbol, "AAPL.BA");
+    assert.equal(sanitized?.savings.length, 2);
+    assert.equal(sanitized?.savings[0]?.amount, 50000);
+    assert.equal(sanitized?.savings[1]?.month, "2026-11");
     assert.deepEqual(sanitized?.fixedExpenses, []);
+    assert.equal("investments" in (sanitized ?? {}), false);
   });
 
   it("conserva gastos fijos y el vínculo con movimientos", () => {

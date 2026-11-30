@@ -10,6 +10,7 @@ App personal para anotar ingresos, gastos y pases entre cuentas, ver el saldo de
 - Saldo de cada cuenta, con saldo inicial.
 - Historial con búsqueda y filtro por mes, tipo y cuenta.
 - Gráfico de los últimos 6 meses.
+- Ahorros: cada mes anotás cuánto guardaste y ves el acumulado.
 - Los datos se guardan en Postgres (por usuario de Cursor) y se recuperan en otro dispositivo.
 - También quedan en el navegador como caché. Se pueden exportar e importar en JSON.
 - Se puede traer lo cargado en la [hoja pública](https://docs.google.com/spreadsheets/d/18TgchNsA-EMDeGPJdAB3WffqJ02viOL6/edit?gid=1335016283#gid=1335016283).
