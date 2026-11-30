@@ -59,21 +59,21 @@ export function BottomNav({ tab, onChange }: { tab: AppTab; onChange: (tab: AppT
         </div>
       </div>
 
-      {/* Web / desktop: barra al costado */}
-      <div className="pointer-events-none fixed inset-y-0 left-0 z-30 hidden py-4 pl-3 md:flex">
-        <div className="glass glass-strong pointer-events-auto flex h-full w-[5.75rem] flex-col rounded-[1.75rem] p-2 shadow-[var(--shadow-nav)]">
-          <p className="px-1 pb-3 pt-2 text-center text-[10px] font-semibold tracking-[0.14em] text-muted uppercase">
+      {/* Web / desktop: barra al costado (más angosta) */}
+      <div className="pointer-events-none fixed inset-y-0 left-0 z-30 hidden py-3 pl-2 md:flex">
+        <div className="glass glass-strong pointer-events-auto flex h-full w-[4.5rem] flex-col rounded-[1.35rem] p-1.5 shadow-[var(--shadow-nav)]">
+          <p className="px-0.5 pb-2 pt-1.5 text-center text-[9px] font-semibold tracking-[0.12em] text-muted uppercase">
             Menú
           </p>
-          <div className="relative flex flex-col gap-1">
+          <div className="relative flex flex-col gap-0.5">
             <span
               aria-hidden="true"
-              className="nav-pill pointer-events-none absolute inset-x-0 top-0 z-0 h-14"
-              style={{ transform: `translateY(calc(${activeIndex} * (3.5rem + 0.25rem)))` }}
+              className="nav-pill pointer-events-none absolute inset-x-0 top-0 z-0 h-11"
+              style={{ transform: `translateY(calc(${activeIndex} * (2.75rem + 0.125rem)))` }}
             >
               <span
                 key={`side-${tab}`}
-                className="nav-pill-face absolute inset-0 rounded-2xl bg-[#2563eb] shadow-[0_8px_22px_rgba(37,99,235,0.45)]"
+                className="nav-pill-face absolute inset-0 rounded-xl bg-[#2563eb] shadow-[0_6px_16px_rgba(37,99,235,0.4)]"
               />
             </span>
             {TABS.map((item) => {
@@ -84,12 +84,12 @@ export function BottomNav({ tab, onChange }: { tab: AppTab; onChange: (tab: AppT
                   type="button"
                   aria-current={active ? "page" : undefined}
                   onClick={() => onChange(item.id)}
-                  className={`relative z-10 flex h-14 w-full flex-col items-center justify-center gap-1 rounded-2xl transition-colors duration-300 ${
+                  className={`relative z-10 flex h-11 w-full flex-col items-center justify-center gap-0.5 rounded-xl transition-colors duration-300 ${
                     active ? "text-white" : "text-ink hover:bg-ink/8"
                   }`}
                 >
-                  <TabIcon name={item.icon} />
-                  <span className="text-[11px] font-semibold tracking-tight">{item.label}</span>
+                  <TabIcon name={item.icon} size={18} />
+                  <span className="text-[10px] font-semibold tracking-tight">{item.label}</span>
                 </button>
               );
             })}
@@ -100,8 +100,8 @@ export function BottomNav({ tab, onChange }: { tab: AppTab; onChange: (tab: AppT
   );
 }
 
-function TabIcon({ name }: { name: "home" | "fixed" | "savings" | "settings" }) {
-  const common = { width: 22, height: 22, viewBox: "0 0 32 32", fill: "none", "aria-hidden": true as const };
+function TabIcon({ name, size = 22 }: { name: "home" | "fixed" | "savings" | "settings"; size?: number }) {
+  const common = { width: size, height: size, viewBox: "0 0 32 32", fill: "none", "aria-hidden": true as const };
   if (name === "home") {
     return (
       <svg {...common}>

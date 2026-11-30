@@ -56,7 +56,6 @@ export const defaultCategories: Category[] = [
 export const defaultAccounts: Account[] = [
   { id: "acc-efectivo", name: "Efectivo", color: "#22c55e", openingBalance: 0 },
   { id: "acc-banco", name: "Banco", color: "#3b9eff", openingBalance: 0 },
-  { id: "acc-mp", name: "Mercado Pago", color: "#38bdf8", openingBalance: 0 },
   { id: "acc-billetera", name: "Billetera virtual", color: "#a78bff", openingBalance: 0 },
   { id: "acc-tarjeta", name: "Tarjeta de crédito", color: "#ff7a3d", openingBalance: 0 },
   { id: "acc-ahorro", name: "Cuenta ahorro", color: "#5b8cff", openingBalance: 0 },

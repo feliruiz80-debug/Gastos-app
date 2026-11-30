@@ -4,7 +4,7 @@ App personal para anotar ingresos, gastos y pases entre cuentas, ver el saldo de
 
 ## Qué hace
 
-- Ingreso, gasto o pase entre cuentas (efectivo, banco, Mercado Pago, tarjeta y ahorro).
+- Ingreso / sueldo, gasto o pase entre cuentas (efectivo, banco, billetera, tarjeta y ahorro).
 - Categorías de uso diario: sueldo, super, alquiler, servicios, nafta, tarjeta y el resto.
 - Presupuesto mensual por categoría de gasto.
 - Saldo de cada cuenta, con saldo inicial.

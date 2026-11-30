@@ -198,6 +198,24 @@ export function sanitizeData(input: unknown): AppData | null {
       safeAccounts.some((item) => item.name.toLowerCase() === account.name.toLowerCase());
     if (!exists) safeAccounts.push({ ...account });
   }
+
+  // Mercado Pago se reemplaza por Billetera virtual.
+  const mpIds = new Set(
+    safeAccounts
+      .filter((account) => account.id === "acc-mp" || account.name.toLowerCase() === "mercado pago")
+      .map((account) => account.id),
+  );
+  const billeteraId =
+    safeAccounts.find((account) => account.id === "acc-billetera")?.id ??
+    safeAccounts.find((account) => account.name.toLowerCase() === "billetera virtual")?.id ??
+    "";
+  if (mpIds.size > 0) {
+    for (let i = safeAccounts.length - 1; i >= 0; i -= 1) {
+      if (mpIds.has(safeAccounts[i].id)) safeAccounts.splice(i, 1);
+    }
+  }
+  const remapAccount = (id: string) => (mpIds.has(id) && billeteraId ? billeteraId : id);
+
   const knownAccounts = new Set(safeAccounts.map((account) => account.id));
   const fallbackAccount = safeAccounts[0]?.id ?? "";
 
@@ -206,14 +224,15 @@ export function sanitizeData(input: unknown): AppData | null {
       .map(cleanTransaction)
       .filter((transaction): transaction is Transaction => transaction !== null),
   )
-    .map((transaction) => ({
-      ...transaction,
-      accountId: knownAccounts.has(transaction.accountId) ? transaction.accountId : fallbackAccount,
-      toAccountId:
-        transaction.toAccountId && knownAccounts.has(transaction.toAccountId)
-          ? transaction.toAccountId
-          : undefined,
-    }))
+    .map((transaction) => {
+      const accountId = remapAccount(transaction.accountId);
+      const toAccountId = transaction.toAccountId ? remapAccount(transaction.toAccountId) : undefined;
+      return {
+        ...transaction,
+        accountId: knownAccounts.has(accountId) ? accountId : fallbackAccount,
+        toAccountId: toAccountId && knownAccounts.has(toAccountId) ? toAccountId : undefined,
+      };
+    })
     .filter((transaction) => transaction.type !== "transfer" || (transaction.toAccountId && transaction.toAccountId !== transaction.accountId));
 
   const knownCategories = new Set(safeCategories.map((category) => category.id));
@@ -224,11 +243,14 @@ export function sanitizeData(input: unknown): AppData | null {
     (Array.isArray(record.fixedExpenses) ? record.fixedExpenses : [])
       .map(cleanFixedExpense)
       .filter((item): item is FixedExpense => item !== null),
-  ).map((item) => ({
-    ...item,
-    accountId: knownAccounts.has(item.accountId) ? item.accountId : fallbackAccount,
-    categoryId: knownCategories.has(item.categoryId) ? item.categoryId : fallbackCategory,
-  }));
+  ).map((item) => {
+    const accountId = remapAccount(item.accountId);
+    return {
+      ...item,
+      accountId: knownAccounts.has(accountId) ? accountId : fallbackAccount,
+      categoryId: knownCategories.has(item.categoryId) ? item.categoryId : fallbackCategory,
+    };
+  });
 
   const savings = uniqueById(
     (Array.isArray(record.savings) ? record.savings : [])

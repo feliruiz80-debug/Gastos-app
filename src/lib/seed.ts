@@ -18,7 +18,7 @@ const templates: Template[] = [
   { categoryId: "cat-sueldo", accountId: "acc-banco", type: "income", note: "Sueldo", amount: 1_500_000, day: 1 },
   {
     categoryId: "cat-changas",
-    accountId: "acc-mp",
+    accountId: "acc-billetera",
     type: "income",
     note: "Changa",
     amount: 80_000,
@@ -26,7 +26,7 @@ const templates: Template[] = [
     everyOther: true,
   },
   { categoryId: "cat-vivienda", accountId: "acc-banco", type: "expense", note: "Alquiler", amount: 450_000, day: 3 },
-  { categoryId: "cat-super", accountId: "acc-mp", type: "expense", note: "Supermercado", amount: 145_000, day: 6 },
+  { categoryId: "cat-super", accountId: "acc-billetera", type: "expense", note: "Supermercado", amount: 145_000, day: 6 },
   { categoryId: "cat-super", accountId: "acc-efectivo", type: "expense", note: "Verdulería", amount: 18_000, day: 11 },
   { categoryId: "cat-transporte", accountId: "acc-efectivo", type: "expense", note: "Nafta", amount: 35_000, day: 4 },
   {
@@ -37,7 +37,7 @@ const templates: Template[] = [
     amount: 62_000,
     day: 8,
   },
-  { categoryId: "cat-salud", accountId: "acc-mp", type: "expense", note: "Farmacia", amount: 14_000, day: 14 },
+  { categoryId: "cat-salud", accountId: "acc-billetera", type: "expense", note: "Farmacia", amount: 14_000, day: 14 },
   {
     categoryId: "cat-suscripciones",
     accountId: "acc-tarjeta",
@@ -48,7 +48,7 @@ const templates: Template[] = [
   },
   {
     categoryId: "cat-ocio",
-    accountId: "acc-mp",
+    accountId: "acc-billetera",
     type: "expense",
     note: "Salida",
     amount: 28_000,
@@ -67,9 +67,9 @@ const templates: Template[] = [
   {
     categoryId: "",
     accountId: "acc-banco",
-    toAccountId: "acc-mp",
+    toAccountId: "acc-billetera",
     type: "transfer",
-    note: "Paso a Mercado Pago",
+    note: "Paso a billetera",
     amount: 200_000,
     day: 2,
   },

@@ -72,7 +72,7 @@ export function AccountsDialog({
       <div className="mb-4 flex items-start justify-between gap-3">
         <div>
           <h2 className="font-display text-3xl tracking-tight">Cuentas</h2>
-          <p className="mt-1 text-sm text-muted">Efectivo, banco, Mercado Pago, tarjeta o ahorro.</p>
+          <p className="mt-1 text-sm text-muted">Efectivo, banco, billetera, tarjeta o ahorro.</p>
         </div>
         <button type="button" onClick={onClose} className="rounded-full px-3 py-1 text-sm text-muted">
           Cerrar

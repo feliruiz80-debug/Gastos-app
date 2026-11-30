@@ -129,7 +129,7 @@ export function Dashboard(props: DashboardProps) {
               <span className="text-5xl font-light leading-none sm:text-6xl" aria-hidden="true">
                 +
               </span>
-              <span className="text-[10px] font-medium tracking-wide lowercase opacity-90 sm:text-[11px]">nuevo ingreso</span>
+              <span className="text-[10px] font-medium tracking-wide lowercase opacity-90 sm:text-[11px]">ingreso / sueldo</span>
             </button>
             <button
               type="button"
@@ -188,7 +188,7 @@ export function Dashboard(props: DashboardProps) {
                 <span className="text-5xl font-light leading-none" aria-hidden="true">
                   +
                 </span>
-                <span className="text-[10px] font-medium tracking-wide lowercase opacity-90">nuevo ingreso</span>
+                <span className="text-[10px] font-medium tracking-wide lowercase opacity-90">ingreso / sueldo</span>
               </button>
               <button
                 type="button"

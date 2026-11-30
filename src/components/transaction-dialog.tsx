@@ -64,7 +64,7 @@ export function TransactionDialog({
   const title = draft.id
     ? "Editar movimiento"
     : type === "income"
-      ? "Nuevo ingreso"
+      ? "Nuevo ingreso / sueldo"
       : type === "expense"
         ? "Nuevo gasto"
         : "Pasar plata";
@@ -139,7 +139,7 @@ export function TransactionDialog({
         <div className="grid grid-cols-3 rounded-full bg-paper p-1">
           {(
             [
-              ["income", "Ingreso"],
+              ["income", "Sueldo"],
               ["expense", "Gasto"],
               ["transfer", "Pasar"],
             ] as const

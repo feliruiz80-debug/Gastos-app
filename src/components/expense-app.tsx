@@ -525,7 +525,7 @@ export function ExpenseApp() {
   const panelFlow = panelAccount ? accountFlow(period, panelAccount.id) : null;
 
   return (
-    <div className="min-h-screen md:pl-[6.75rem]" data-currency={currency}>
+    <div className="min-h-screen md:pl-[5.25rem]" data-currency={currency}>
       <UpdateCartel />
       {tab === "home" ? (
       <Dashboard
@@ -738,7 +738,7 @@ export function ExpenseApp() {
 
 function Skeleton() {
   return (
-    <div className="mx-auto min-h-screen max-w-6xl px-4 py-10 sm:px-6 md:pl-[6.75rem]">
+    <div className="mx-auto min-h-screen max-w-6xl px-4 py-10 sm:px-6 md:pl-[5.25rem]">
       <div className="h-14 w-72 animate-pulse rounded-2xl bg-paper-deep" />
       <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {Array.from({ length: 4 }, (_, index) => (
