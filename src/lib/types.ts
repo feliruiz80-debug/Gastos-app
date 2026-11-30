@@ -41,25 +41,21 @@ export type FixedExpense = {
   active: boolean;
 };
 
-export type InvestmentKind = "plazo" | "acciones" | "cedear" | "fondo" | "cripto" | "otro";
-
-export type Investment = {
+/** Lo que ahorraste en un mes (podés cargar varios aportes). */
+export type SavingsEntry = {
   id: string;
-  name: string;
-  kind: InvestmentKind;
-  invested: number;
-  currentValue: number;
+  month: string;
+  amount: number;
   note: string;
-  symbol: string;
-  units: number;
+  createdAt: string;
 };
 
 export type AppData = {
   categories: Category[];
   accounts: Account[];
   transactions: Transaction[];
-  investments: Investment[];
   fixedExpenses: FixedExpense[];
+  savings: SavingsEntry[];
 };
 
 export type BackupFile = AppData & {

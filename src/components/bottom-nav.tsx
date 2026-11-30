@@ -1,11 +1,11 @@
 "use client";
 
-export type AppTab = "home" | "fixed" | "investments" | "settings";
+export type AppTab = "home" | "fixed" | "savings" | "settings";
 
-const TABS: { id: AppTab; label: string; icon: "home" | "fixed" | "invest" | "settings" }[] = [
+const TABS: { id: AppTab; label: string; icon: "home" | "fixed" | "savings" | "settings" }[] = [
   { id: "home", label: "Inicio", icon: "home" },
   { id: "fixed", label: "Fijos", icon: "fixed" },
-  { id: "investments", label: "Inversiones", icon: "invest" },
+  { id: "savings", label: "Ahorros", icon: "savings" },
   { id: "settings", label: "Ajustes", icon: "settings" },
 ];
 
@@ -62,7 +62,7 @@ export function BottomNav({ tab, onChange }: { tab: AppTab; onChange: (tab: AppT
   );
 }
 
-function TabIcon({ name }: { name: "home" | "fixed" | "invest" | "settings" }) {
+function TabIcon({ name }: { name: "home" | "fixed" | "savings" | "settings" }) {
   const common = { width: 22, height: 22, viewBox: "0 0 32 32", fill: "none", "aria-hidden": true as const };
   if (name === "home") {
     return (
@@ -81,17 +81,20 @@ function TabIcon({ name }: { name: "home" | "fixed" | "invest" | "settings" }) {
       </svg>
     );
   }
-  if (name === "invest") {
+  if (name === "savings") {
     return (
       <svg {...common}>
-        <path d="M4 4v22h24" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" />
-        <path fill="currentColor" d="M7 19.2h3V24H7v-4.8Zm4.4-3.4h3V24h-3v-8.2Zm4.4-3.2h3V24h-3V12.6Z" />
-        <path d="M8 21.2 13.2 15l3.6 2.4 7-7.4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M19.6 9.2H24v4.4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <path
+          d="M8.5 12.5c0-3.7 3.4-6.5 7.5-6.5s7.5 2.8 7.5 6.5c0 2.2-1.2 4.1-3.1 5.3v5.7H11.6v-5.7c-1.9-1.2-3.1-3.1-3.1-5.3Z"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinejoin="round"
+        />
+        <path d="M13 24.5h6M14.2 27.2h3.6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+        <path d="M16 9.2v2.8" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
       </svg>
     );
   }
-  // Tuerca de Ajustes: engranaje centrado (6 dientes) con el mismo trazo que el resto.
   return (
     <svg {...common}>
       <path

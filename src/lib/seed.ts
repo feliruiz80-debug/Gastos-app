@@ -135,7 +135,7 @@ export function applySeed(data: AppData, now = new Date()): AppData {
     categories,
     accounts,
     transactions: buildSeed(now),
-    investments: data.investments ?? [],
     fixedExpenses: data.fixedExpenses ?? [],
+    savings: data.savings ?? [],
   };
 }

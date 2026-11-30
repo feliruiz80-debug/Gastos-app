@@ -6,8 +6,7 @@ import type {
   BackupFile,
   Category,
   FixedExpense,
-  Investment,
-  InvestmentKind,
+  SavingsEntry,
   Transaction,
   TxType,
 } from "./types";
@@ -29,6 +28,10 @@ function cleanMoney(value: unknown, allowNegative: boolean): number | null {
   if (Math.abs(value) > MAX_MONEY) return null;
   if (!allowNegative && value < 0) return null;
   return Math.round(value * 100) / 100;
+}
+
+function isMonth(value: unknown): value is string {
+  return typeof value === "string" && /^\d{4}-\d{2}$/.test(value) && isValidISODate(`${value}-01`);
 }
 
 function cleanCategory(value: unknown): Category | null {
@@ -130,43 +133,20 @@ function cleanFixedExpense(value: unknown): FixedExpense | null {
   };
 }
 
-const KINDS: InvestmentKind[] = ["plazo", "acciones", "cedear", "fondo", "cripto", "otro"];
-
-function isKind(value: unknown): value is InvestmentKind {
-  return typeof value === "string" && KINDS.includes(value as InvestmentKind);
-}
-
-function cleanInvestment(value: unknown): Investment | null {
+function cleanSavingsEntry(value: unknown): SavingsEntry | null {
   if (!value || typeof value !== "object") return null;
-  const investment = value as Partial<Investment>;
-  if (typeof investment.id !== "string" || investment.id.trim().length === 0) return null;
-  if (typeof investment.name !== "string") return null;
-  const name = investment.name.trim();
-  if (!name || name.length > MAX_NAME) return null;
-  if (!isKind(investment.kind)) return null;
-  const invested = cleanMoney(investment.invested, false);
-  const currentValue = cleanMoney(investment.currentValue, false);
-  if (invested === null || currentValue === null || invested <= 0) return null;
-  const note = typeof investment.note === "string" ? investment.note.trim() : "";
+  const item = value as Partial<SavingsEntry>;
+  if (typeof item.id !== "string" || item.id.trim().length === 0) return null;
+  if (!isMonth(item.month)) return null;
+  const amount = cleanMoney(item.amount, false);
+  if (amount === null || amount <= 0) return null;
+  const note = typeof item.note === "string" ? item.note.trim() : "";
   if (note.length > MAX_NOTE) return null;
-  const symbol = cleanSymbol(investment.symbol);
-  const units = cleanUnits(investment.units);
-  if (units === null) return null;
-  return { id: investment.id, name, kind: investment.kind, invested, currentValue, note, symbol, units };
-}
-
-function cleanSymbol(value: unknown): string {
-  if (typeof value !== "string") return "";
-  const symbol = value.trim().toUpperCase();
-  if (!symbol) return "";
-  if (symbol.length > 15 || !/^[A-Z0-9][A-Z0-9.-]*$/.test(symbol)) return "";
-  return symbol;
-}
-
-function cleanUnits(value: unknown): number | null {
-  if (value === undefined || value === null || value === "") return 0;
-  if (typeof value !== "number" || !Number.isFinite(value) || value < 0 || value > 1_000_000_000) return null;
-  return Math.round(value * 1e8) / 1e8;
+  const createdAt =
+    typeof item.createdAt === "string" && item.createdAt.length > 0
+      ? item.createdAt
+      : new Date(`${item.month}-15T12:00:00`).toISOString();
+  return { id: item.id, month: item.month, amount, note, createdAt };
 }
 
 function uniqueById<T extends { id: string }>(items: T[]): T[] {
@@ -186,8 +166,8 @@ export function sanitizeData(input: unknown): AppData | null {
     categories?: unknown;
     accounts?: unknown;
     transactions?: unknown;
-    investments?: unknown;
     fixedExpenses?: unknown;
+    savings?: unknown;
   };
   if (!Array.isArray(record.categories) || !Array.isArray(record.transactions)) return null;
 
@@ -221,12 +201,6 @@ export function sanitizeData(input: unknown): AppData | null {
     }))
     .filter((transaction) => transaction.type !== "transfer" || (transaction.toAccountId && transaction.toAccountId !== transaction.accountId));
 
-  const investments = uniqueById(
-    (Array.isArray(record.investments) ? record.investments : [])
-      .map(cleanInvestment)
-      .filter((investment): investment is Investment => investment !== null),
-  );
-
   const knownCategories = new Set(safeCategories.map((category) => category.id));
   const fallbackCategory =
     safeCategories.find((category) => category.type === "expense")?.id ?? safeCategories[0]?.id ?? "";
@@ -241,12 +215,18 @@ export function sanitizeData(input: unknown): AppData | null {
     categoryId: knownCategories.has(item.categoryId) ? item.categoryId : fallbackCategory,
   }));
 
+  const savings = uniqueById(
+    (Array.isArray(record.savings) ? record.savings : [])
+      .map(cleanSavingsEntry)
+      .filter((item): item is SavingsEntry => item !== null),
+  );
+
   return {
     categories: upgradeDefaultColors(safeCategories, "category"),
     accounts: upgradeDefaultColors(safeAccounts, "account"),
     transactions,
-    investments,
     fixedExpenses,
+    savings,
   };
 }
 
@@ -257,7 +237,7 @@ export function toBackup(data: AppData, now = new Date()): BackupFile {
     categories: data.categories,
     accounts: data.accounts,
     transactions: data.transactions,
-    investments: data.investments,
     fixedExpenses: data.fixedExpenses ?? [],
+    savings: data.savings ?? [],
   };
 }
