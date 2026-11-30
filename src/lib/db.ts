@@ -13,7 +13,7 @@ export async function sql<T = Record<string, unknown>>(text: string, params: unk
     return (await pool.query(text, params)).rows as T[];
   }
   if (process.env.VERCEL) {
-    throw new Error("Falta DATABASE_URL. En Vercel agregá una base Postgres (Neon) y AUTH_SECRET.");
+    throw new Error("Falta DATABASE_URL. La app necesita una base Postgres.");
   }
   local ??= startLocal().catch((error: unknown) => {
     local = undefined;

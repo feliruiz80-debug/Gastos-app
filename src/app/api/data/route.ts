@@ -1,14 +1,17 @@
-import { getSessionUser } from "@/lib/auth-server";
-import { loadUserData, saveUserData } from "@/lib/cloud-data";
+import { requireIdentity } from "../../../../cursor/identity";
+import { loadViewerData, saveViewerData } from "@/lib/cloud-data";
 import { sanitizeData } from "@/lib/backup";
 import { emptyData } from "@/lib/defaults";
 
-export async function GET() {
+export const dynamic = "force-dynamic";
+
+export async function GET(request: Request) {
   try {
-    const user = await getSessionUser();
-    if (!user) return Response.json({ error: "Tenés que iniciar sesión." }, { status: 401 });
-    const data = (await loadUserData(user.id)) ?? emptyData();
-    return Response.json({ data });
+    const identity = await requireIdentity(request);
+    if (identity instanceof Response) return identity;
+
+    const data = (await loadViewerData(identity.sub, identity.stage)) ?? emptyData();
+    return Response.json({ data }, { headers: { "cache-control": "private, no-store" } });
   } catch (error) {
     const message = error instanceof Error ? error.message : "No se pudieron leer los datos.";
     return Response.json({ error: message }, { status: 500 });
@@ -17,15 +20,15 @@ export async function GET() {
 
 export async function PUT(request: Request) {
   try {
-    const user = await getSessionUser();
-    if (!user) return Response.json({ error: "Tenés que iniciar sesión." }, { status: 401 });
+    const identity = await requireIdentity(request);
+    if (identity instanceof Response) return identity;
 
     const body = (await request.json()) as { data?: unknown };
     const data = sanitizeData(body.data);
     if (!data) return Response.json({ error: "Los datos no son válidos." }, { status: 400 });
 
-    await saveUserData(user.id, data);
-    return Response.json({ ok: true });
+    await saveViewerData(identity.sub, identity.stage, data);
+    return Response.json({ ok: true }, { headers: { "cache-control": "private, no-store" } });
   } catch (error) {
     const message = error instanceof Error ? error.message : "No se pudieron guardar los datos.";
     return Response.json({ error: message }, { status: 500 });
