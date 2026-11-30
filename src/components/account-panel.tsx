@@ -123,7 +123,7 @@ export function AccountPanel({
   }, [onClose]);
 
   return (
-    <div className="modal-root fixed inset-0 z-40 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-6" onMouseDown={onClose}>
+    <div className="modal-root fixed inset-0 z-40 flex items-end justify-center bg-black/60 p-0 sm:items-center sm:p-6" onMouseDown={onClose}>
       <section
         ref={sheetRef}
         role="dialog"
