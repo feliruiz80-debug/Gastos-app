@@ -59,21 +59,18 @@ export function BottomNav({ tab, onChange }: { tab: AppTab; onChange: (tab: AppT
         </div>
       </div>
 
-      {/* Web / desktop: barra al costado (más angosta) */}
-      <div className="pointer-events-none fixed inset-y-0 left-0 z-30 hidden py-3 pl-2 md:flex">
-        <div className="glass glass-strong pointer-events-auto flex h-full w-[4.5rem] flex-col rounded-[1.35rem] p-1.5 shadow-[var(--shadow-nav)]">
-          <p className="px-0.5 pb-2 pt-1.5 text-center text-[9px] font-semibold tracking-[0.12em] text-muted uppercase">
-            Menú
-          </p>
-          <div className="relative flex flex-col gap-0.5">
+      {/* Web / desktop: rail angosto al costado */}
+      <div className="pointer-events-none fixed inset-y-0 left-0 z-30 hidden py-3 pl-1.5 md:flex">
+        <div className="glass glass-strong pointer-events-auto flex h-full w-14 flex-col rounded-2xl p-1 shadow-[var(--shadow-nav)]">
+          <div className="relative mt-1 flex flex-col gap-0.5">
             <span
               aria-hidden="true"
-              className="nav-pill pointer-events-none absolute inset-x-0 top-0 z-0 h-11"
-              style={{ transform: `translateY(calc(${activeIndex} * (2.75rem + 0.125rem)))` }}
+              className="nav-pill pointer-events-none absolute inset-x-0 top-0 z-0 h-9"
+              style={{ transform: `translateY(calc(${activeIndex} * (2.25rem + 0.125rem)))` }}
             >
               <span
                 key={`side-${tab}`}
-                className="nav-pill-face absolute inset-0 rounded-xl bg-[#2563eb] shadow-[0_6px_16px_rgba(37,99,235,0.4)]"
+                className="nav-pill-face absolute inset-0 rounded-xl bg-[#2563eb] shadow-[0_5px_14px_rgba(37,99,235,0.4)]"
               />
             </span>
             {TABS.map((item) => {
@@ -82,14 +79,16 @@ export function BottomNav({ tab, onChange }: { tab: AppTab; onChange: (tab: AppT
                 <button
                   key={`side-${item.id}`}
                   type="button"
+                  title={item.label}
+                  aria-label={item.label}
                   aria-current={active ? "page" : undefined}
                   onClick={() => onChange(item.id)}
-                  className={`relative z-10 flex h-11 w-full flex-col items-center justify-center gap-0.5 rounded-xl transition-colors duration-300 ${
+                  className={`relative z-10 flex h-9 w-full flex-col items-center justify-center gap-px rounded-xl transition-colors duration-300 ${
                     active ? "text-white" : "text-ink hover:bg-ink/8"
                   }`}
                 >
-                  <TabIcon name={item.icon} size={18} />
-                  <span className="text-[10px] font-semibold tracking-tight">{item.label}</span>
+                  <TabIcon name={item.icon} size={16} />
+                  <span className="text-[8px] font-semibold leading-none tracking-tight">{item.label}</span>
                 </button>
               );
             })}
