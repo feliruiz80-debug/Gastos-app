@@ -55,14 +55,17 @@ describe("respaldo", () => {
         { id: "inv-1", name: "Galicia", kind: "acciones", invested: 1000, currentValue: 1200, note: "" },
       ],
       savings: [
-        { id: "sav-1", month: "2026-10", amount: 50000, note: "Sueldo", createdAt: "2026-10-31T12:00:00.000Z" },
+        { id: "sav-1", month: "2026-10", amount: 50000, place: "billetera", note: "Sueldo", createdAt: "2026-10-31T12:00:00.000Z" },
         { id: "sav-bad", month: "2026-13", amount: 10, note: "" },
         { id: "sav-2", month: "2026-11", amount: 30000, note: "" },
       ],
     });
     assert.equal(sanitized?.savings.length, 2);
     assert.equal(sanitized?.savings[0]?.amount, 50000);
+    assert.equal(sanitized?.savings[0]?.place, "billetera");
     assert.equal(sanitized?.savings[1]?.month, "2026-11");
+    assert.equal(sanitized?.savings[1]?.place, "pesos");
+    assert.ok(sanitized?.accounts.some((account) => account.name === "Billetera virtual"));
     assert.deepEqual(sanitized?.fixedExpenses, []);
     assert.equal("investments" in (sanitized ?? {}), false);
   });
