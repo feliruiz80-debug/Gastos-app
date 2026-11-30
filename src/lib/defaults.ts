@@ -57,8 +57,18 @@ export const defaultAccounts: Account[] = [
   { id: "acc-efectivo", name: "Efectivo", color: "#22c55e", openingBalance: 0 },
   { id: "acc-banco", name: "Banco", color: "#3b9eff", openingBalance: 0 },
   { id: "acc-mp", name: "Mercado Pago", color: "#38bdf8", openingBalance: 0 },
+  { id: "acc-billetera", name: "Billetera virtual", color: "#a78bff", openingBalance: 0 },
   { id: "acc-tarjeta", name: "Tarjeta de crédito", color: "#ff7a3d", openingBalance: 0 },
   { id: "acc-ahorro", name: "Cuenta ahorro", color: "#5b8cff", openingBalance: 0 },
+];
+
+export const SAVINGS_PLACES: { id: import("./types").SavingsPlace; label: string; color: string }[] = [
+  { id: "pesos", label: "Pesos", color: "#22c55e" },
+  { id: "dolares", label: "Dólares", color: "#3b9eff" },
+  { id: "billetera", label: "Billetera virtual", color: "#a78bff" },
+  { id: "banco", label: "Banco / plazo", color: "#38bdf8" },
+  { id: "efectivo", label: "Efectivo", color: "#ffb020" },
+  { id: "otro", label: "Otro", color: "#94a3b8" },
 ];
 
 /** Actualiza colores de fábrica viejos a la paleta brillante. */
@@ -88,6 +98,7 @@ const ACCOUNT_COLOR_UPGRADES: Record<string, { from: string[]; to: string }> = {
   "acc-mp": { from: ["#0284c7", "#38bdf8", "#6bb8e0"], to: "#38bdf8" },
   "acc-tarjeta": { from: ["#9a3412", "#f97316", "#e08a55"], to: "#ff7a3d" },
   "acc-ahorro": { from: ["#1d4ed8", "#3b82f6", "#6b93db"], to: "#5b8cff" },
+  "acc-billetera": { from: ["#7c3aed", "#8b5cf6"], to: "#a78bff" },
 };
 
 function upgradeColor(id: string, color: string, map: Record<string, { from: string[]; to: string }>): string {

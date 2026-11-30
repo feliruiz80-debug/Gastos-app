@@ -41,11 +41,16 @@ export type FixedExpense = {
   active: boolean;
 };
 
+/** Dónde está guardado el ahorro. */
+export type SavingsPlace = "pesos" | "dolares" | "billetera" | "banco" | "efectivo" | "otro";
+
 /** Lo que ahorraste en un mes (podés cargar varios aportes). */
 export type SavingsEntry = {
   id: string;
   month: string;
   amount: number;
+  /** En qué guardás: pesos, dólares, billetera virtual, etc. */
+  place: SavingsPlace;
   note: string;
   createdAt: string;
 };

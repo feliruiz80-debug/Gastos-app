@@ -27,7 +27,7 @@ export function SettingsView(props: SettingsViewProps) {
   const label = props.accountName || props.accountEmail || "Tu cuenta";
 
   return (
-    <div className="mx-auto min-h-screen max-w-3xl px-4 py-6 pb-32 sm:px-6 sm:pt-10 sm:pb-32">
+    <div className="app-page mx-auto min-h-screen max-w-3xl px-4 py-6 pb-32 sm:px-6 sm:pt-10 md:pb-10">
       <header>
         <p className="text-sm font-medium tracking-wide text-muted">Todo lo que se configura</p>
         <h1 className="font-display text-4xl tracking-tight sm:text-5xl">Configuración</h1>
@@ -62,7 +62,7 @@ export function SettingsView(props: SettingsViewProps) {
 
       <section className="mt-4 grid gap-3 sm:grid-cols-2">
         <SettingButton title="Categorías" detail="Nombres, colores y presupuesto mensual" onClick={props.onOpenCategories} />
-        <SettingButton title="Cuentas" detail="Efectivo, banco, Mercado Pago y saldos iniciales" onClick={props.onOpenAccounts} />
+        <SettingButton title="Cuentas" detail="Efectivo, banco, billetera virtual y saldos iniciales" onClick={props.onOpenAccounts} />
         <SettingButton
           title={props.syncing ? "Leyendo la hoja…" : "Traer de la hoja"}
           detail="Suma los movimientos de tu Google Sheet"

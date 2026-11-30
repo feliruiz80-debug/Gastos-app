@@ -2,8 +2,9 @@
 
 import { useState, type FormEvent } from "react";
 import { formatMonth, lastMonths, shiftMonth } from "@/lib/dates";
+import { SAVINGS_PLACES } from "@/lib/defaults";
 import { amountToInput, formatMoney, parseAmount } from "@/lib/money";
-import type { SavingsEntry } from "@/lib/types";
+import type { SavingsEntry, SavingsPlace } from "@/lib/types";
 import { AnimatedMoney } from "./animated-number";
 
 type SavingsViewProps = {
@@ -14,9 +15,18 @@ type SavingsViewProps = {
   onDelete: (id: string) => void;
 };
 
+function placeLabel(place: SavingsPlace): string {
+  return SAVINGS_PLACES.find((item) => item.id === place)?.label ?? "Pesos";
+}
+
+function placeColor(place: SavingsPlace): string {
+  return SAVINGS_PLACES.find((item) => item.id === place)?.color ?? "#94a3b8";
+}
+
 export function SavingsView({ month, savings, onMonth, onSave, onDelete }: SavingsViewProps) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [amount, setAmount] = useState("");
+  const [place, setPlace] = useState<SavingsPlace>("pesos");
   const [note, setNote] = useState("");
   const [error, setError] = useState<string | null>(null);
 
@@ -32,10 +42,15 @@ export function SavingsView({ month, savings, onMonth, onSave, onDelete }: Savin
     amount: savings.filter((item) => item.month === key).reduce((sum, item) => sum + item.amount, 0),
   }));
   const seriesMax = Math.max(1, ...series.map((item) => item.amount));
+  const byPlace = SAVINGS_PLACES.map((item) => ({
+    ...item,
+    amount: savings.filter((entry) => entry.place === item.id).reduce((sum, entry) => sum + entry.amount, 0),
+  })).filter((item) => item.amount > 0);
 
   function reset() {
     setEditingId(null);
     setAmount("");
+    setPlace("pesos");
     setNote("");
     setError(null);
   }
@@ -43,6 +58,7 @@ export function SavingsView({ month, savings, onMonth, onSave, onDelete }: Savin
   function startEdit(entry: SavingsEntry) {
     setEditingId(entry.id);
     setAmount(amountToInput(entry.amount));
+    setPlace(entry.place ?? "pesos");
     setNote(entry.note);
     setError(null);
     if (entry.month !== month) onMonth(entry.month);
@@ -60,6 +76,7 @@ export function SavingsView({ month, savings, onMonth, onSave, onDelete }: Savin
       id: editingId ?? crypto.randomUUID(),
       month,
       amount: parsed,
+      place,
       note: note.trim(),
       createdAt: existing?.createdAt ?? new Date().toISOString(),
     });
@@ -71,13 +88,13 @@ export function SavingsView({ month, savings, onMonth, onSave, onDelete }: Savin
   }
 
   return (
-    <div className="mx-auto min-h-screen max-w-6xl px-4 py-6 pb-32 sm:px-6 sm:pt-10 sm:pb-32">
+    <div className="app-page mx-auto min-h-screen max-w-6xl px-4 py-6 pb-32 sm:px-6 sm:pt-10 md:pb-10">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-sm font-medium tracking-wide text-muted">Lo que vas guardando</p>
           <h1 className="font-display text-4xl tracking-tight sm:text-5xl">Ahorros</h1>
           <p className="mt-2 max-w-xl text-sm text-muted">
-            Cada mes anotás cuánto ahorraste. El total se acumula mes a mes.
+            Cada mes anotás cuánto ahorraste y dónde lo guardás (pesos, dólares, billetera…).
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -116,6 +133,23 @@ export function SavingsView({ month, savings, onMonth, onSave, onDelete }: Savin
         </article>
       </section>
 
+      {byPlace.length > 0 ? (
+        <section className="glass mt-4 rounded-3xl p-5">
+          <h2 className="font-display text-2xl tracking-tight">Dónde está</h2>
+          <ul className="mt-4 space-y-2">
+            {byPlace.map((item) => (
+              <li key={item.id} className="flex items-center justify-between gap-3 text-sm">
+                <span className="flex min-w-0 items-center gap-2">
+                  <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: item.color }} />
+                  <span className="truncate font-medium">{item.label}</span>
+                </span>
+                <span className="tabular-nums font-medium">{formatMoney(item.amount)}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
       <section className="glass mt-4 rounded-3xl p-5">
         <h2 className="font-display text-2xl tracking-tight">Últimos 6 meses</h2>
         <div className="mt-5 flex h-36 items-end gap-2">
@@ -148,7 +182,7 @@ export function SavingsView({ month, savings, onMonth, onSave, onDelete }: Savin
         <h2 className="font-display text-2xl tracking-tight">
           {editingId ? "Editar aporte" : `Ahorro de ${formatMonth(month)}`}
         </h2>
-        <form onSubmit={submit} className="mt-4 grid gap-3 sm:grid-cols-[1fr_1.4fr_auto]">
+        <form onSubmit={submit} className="mt-4 grid gap-3 sm:grid-cols-2">
           <label className="block">
             <span className="text-sm text-muted">Monto</span>
             <input
@@ -160,6 +194,20 @@ export function SavingsView({ month, savings, onMonth, onSave, onDelete }: Savin
             />
           </label>
           <label className="block">
+            <span className="text-sm text-muted">¿Dónde lo guardás?</span>
+            <select
+              value={place}
+              onChange={(event) => setPlace(event.target.value as SavingsPlace)}
+              className="mt-1 w-full rounded-2xl border border-line bg-paper px-3 py-2.5"
+            >
+              {SAVINGS_PLACES.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="block sm:col-span-2">
             <span className="text-sm text-muted">Nota</span>
             <input
               value={note}
@@ -169,7 +217,7 @@ export function SavingsView({ month, savings, onMonth, onSave, onDelete }: Savin
               placeholder="Opcional, por ejemplo “sueldo”"
             />
           </label>
-          <div className="flex items-end gap-2">
+          <div className="flex flex-wrap items-end gap-2 sm:col-span-2">
             <button type="submit" className="rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-paper">
               {editingId ? "Guardar" : "Agregar"}
             </button>
@@ -179,7 +227,7 @@ export function SavingsView({ month, savings, onMonth, onSave, onDelete }: Savin
               </button>
             ) : null}
           </div>
-          {error ? <p className="text-sm text-expense sm:col-span-3">{error}</p> : null}
+          {error ? <p className="text-sm text-expense sm:col-span-2">{error}</p> : null}
         </form>
       </section>
 
@@ -195,15 +243,20 @@ export function SavingsView({ month, savings, onMonth, onSave, onDelete }: Savin
         <div className="grid gap-3">
           {monthEntries.length === 0 ? (
             <article className="glass rounded-3xl px-5 py-10 text-center text-muted">
-              Anotá cuánto ahorraste en {formatMonth(month)}.
+              Anotá cuánto ahorraste en {formatMonth(month)} y dónde lo guardás.
             </article>
           ) : null}
           {monthEntries.map((entry) => (
             <article key={entry.id} className="glass flex flex-wrap items-center gap-3 rounded-3xl px-4 py-3">
+              <span
+                className="h-2.5 w-2.5 shrink-0 rounded-full"
+                style={{ backgroundColor: placeColor(entry.place ?? "pesos") }}
+              />
               <span className="min-w-0 flex-1">
                 <span className="block font-medium tabular-nums">{formatMoney(entry.amount)}</span>
                 <span className="block truncate text-sm text-muted">
-                  {entry.note || "Sin nota"}
+                  {placeLabel(entry.place ?? "pesos")}
+                  {entry.note ? ` · ${entry.note}` : ""}
                 </span>
               </span>
               <button type="button" onClick={() => startEdit(entry)} className="rounded-full border border-line px-3 py-1.5 text-sm">

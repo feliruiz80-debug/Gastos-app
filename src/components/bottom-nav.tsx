@@ -16,47 +16,85 @@ export function BottomNav({ tab, onChange }: { tab: AppTab; onChange: (tab: AppT
   );
 
   return (
-    <nav
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
-      aria-label="Barra de tareas"
-    >
-      <div className="glass glass-strong pointer-events-auto relative grid w-full max-w-lg grid-cols-4 rounded-full p-1.5 shadow-[var(--shadow-nav)]">
-        <span
-          aria-hidden="true"
-          className="nav-pill pointer-events-none absolute inset-y-1.5 left-1.5 z-0 w-[calc((100%-0.75rem)/4)]"
-          style={{ transform: `translateX(${activeIndex * 100}%)` }}
-        >
-          <span key={tab} className="nav-pill-face absolute inset-0 rounded-full bg-[#2563eb] shadow-[0_8px_22px_rgba(37,99,235,0.45)]" />
-        </span>
-        {TABS.map((item) => {
-          const active = tab === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              aria-current={active ? "page" : undefined}
-              onClick={() => onChange(item.id)}
-              className={`relative z-10 flex h-11 w-full min-w-0 items-center justify-center rounded-full transition-colors duration-500 ${
-                active ? "gap-1 px-1.5 text-white" : "text-ink hover:bg-ink/8"
-              }`}
+    <nav aria-label="Barra de tareas">
+      {/* Celular: barra abajo */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
+        <div className="glass glass-strong pointer-events-auto relative grid w-full max-w-lg grid-cols-4 rounded-full p-1.5 shadow-[var(--shadow-nav)]">
+          <span
+            aria-hidden="true"
+            className="nav-pill pointer-events-none absolute inset-y-1.5 left-1.5 z-0 w-[calc((100%-0.75rem)/4)]"
+            style={{ transform: `translateX(${activeIndex * 100}%)` }}
+          >
+            <span key={tab} className="nav-pill-face absolute inset-0 rounded-full bg-[#2563eb] shadow-[0_8px_22px_rgba(37,99,235,0.45)]" />
+          </span>
+          {TABS.map((item) => {
+            const active = tab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-current={active ? "page" : undefined}
+                onClick={() => onChange(item.id)}
+                className={`relative z-10 flex h-11 w-full min-w-0 items-center justify-center rounded-full transition-colors duration-500 ${
+                  active ? "gap-1 px-1.5 text-white" : "text-ink hover:bg-ink/8"
+                }`}
+              >
+                <span
+                  className={`inline-flex transition-transform duration-500 ease-[cubic-bezier(0.22,1.6,0.36,1)] ${
+                    active ? "scale-110" : "scale-100"
+                  }`}
+                >
+                  <TabIcon name={item.icon} />
+                </span>
+                <span
+                  className={`overflow-hidden whitespace-nowrap text-[11px] font-semibold tracking-tight transition-[max-width,opacity,transform] duration-500 ease-[cubic-bezier(0.22,1.4,0.36,1)] ${
+                    active ? "max-w-20 translate-x-0 opacity-100" : "max-w-0 -translate-x-2 opacity-0"
+                  }`}
+                >
+                  {item.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Web / desktop: barra al costado */}
+      <div className="pointer-events-none fixed inset-y-0 left-0 z-30 hidden py-4 pl-3 md:flex">
+        <div className="glass glass-strong pointer-events-auto flex h-full w-[5.75rem] flex-col rounded-[1.75rem] p-2 shadow-[var(--shadow-nav)]">
+          <p className="px-1 pb-3 pt-2 text-center text-[10px] font-semibold tracking-[0.14em] text-muted uppercase">
+            Menú
+          </p>
+          <div className="relative flex flex-col gap-1">
+            <span
+              aria-hidden="true"
+              className="nav-pill pointer-events-none absolute inset-x-0 top-0 z-0 h-14"
+              style={{ transform: `translateY(calc(${activeIndex} * (3.5rem + 0.25rem)))` }}
             >
               <span
-                className={`inline-flex transition-transform duration-500 ease-[cubic-bezier(0.22,1.6,0.36,1)] ${
-                  active ? "scale-110" : "scale-100"
-                }`}
-              >
-                <TabIcon name={item.icon} />
-              </span>
-              <span
-                className={`overflow-hidden whitespace-nowrap text-[11px] font-semibold tracking-tight transition-[max-width,opacity,transform] duration-500 ease-[cubic-bezier(0.22,1.4,0.36,1)] ${
-                  active ? "max-w-20 translate-x-0 opacity-100" : "max-w-0 -translate-x-2 opacity-0"
-                }`}
-              >
-                {item.label}
-              </span>
-            </button>
-          );
-        })}
+                key={`side-${tab}`}
+                className="nav-pill-face absolute inset-0 rounded-2xl bg-[#2563eb] shadow-[0_8px_22px_rgba(37,99,235,0.45)]"
+              />
+            </span>
+            {TABS.map((item) => {
+              const active = tab === item.id;
+              return (
+                <button
+                  key={`side-${item.id}`}
+                  type="button"
+                  aria-current={active ? "page" : undefined}
+                  onClick={() => onChange(item.id)}
+                  className={`relative z-10 flex h-14 w-full flex-col items-center justify-center gap-1 rounded-2xl transition-colors duration-300 ${
+                    active ? "text-white" : "text-ink hover:bg-ink/8"
+                  }`}
+                >
+                  <TabIcon name={item.icon} />
+                  <span className="text-[11px] font-semibold tracking-tight">{item.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </nav>
   );

@@ -1,4 +1,4 @@
-import { defaultAccounts, defaultCategories, upgradeDefaultColors } from "./defaults";
+import { defaultAccounts, defaultCategories, SAVINGS_PLACES, upgradeDefaultColors } from "./defaults";
 import { isValidISODate } from "./dates";
 import type {
   Account,
@@ -7,9 +7,16 @@ import type {
   Category,
   FixedExpense,
   SavingsEntry,
+  SavingsPlace,
   Transaction,
   TxType,
 } from "./types";
+
+const SAVINGS_PLACE_IDS = new Set(SAVINGS_PLACES.map((item) => item.id));
+
+function isSavingsPlace(value: unknown): value is SavingsPlace {
+  return typeof value === "string" && SAVINGS_PLACE_IDS.has(value as SavingsPlace);
+}
 
 const MAX_NAME = 60;
 const MAX_NOTE = 140;
@@ -142,11 +149,12 @@ function cleanSavingsEntry(value: unknown): SavingsEntry | null {
   if (amount === null || amount <= 0) return null;
   const note = typeof item.note === "string" ? item.note.trim() : "";
   if (note.length > MAX_NOTE) return null;
+  const place = isSavingsPlace(item.place) ? item.place : "pesos";
   const createdAt =
     typeof item.createdAt === "string" && item.createdAt.length > 0
       ? item.createdAt
       : new Date(`${item.month}-15T12:00:00`).toISOString();
-  return { id: item.id, month: item.month, amount, note, createdAt };
+  return { id: item.id, month: item.month, amount, place, note, createdAt };
 }
 
 function uniqueById<T extends { id: string }>(items: T[]): T[] {
@@ -183,6 +191,13 @@ export function sanitizeData(input: unknown): AppData | null {
 
   const safeCategories = categories.length > 0 ? categories : defaultCategories.map((category) => ({ ...category }));
   const safeAccounts = accounts.length > 0 ? accounts : defaultAccounts.map((account) => ({ ...account }));
+  // Cuentas nuevas de fábrica (p. ej. Billetera virtual) se suman si faltan.
+  for (const account of defaultAccounts) {
+    const exists =
+      safeAccounts.some((item) => item.id === account.id) ||
+      safeAccounts.some((item) => item.name.toLowerCase() === account.name.toLowerCase());
+    if (!exists) safeAccounts.push({ ...account });
+  }
   const knownAccounts = new Set(safeAccounts.map((account) => account.id));
   const fallbackAccount = safeAccounts[0]?.id ?? "";
 
