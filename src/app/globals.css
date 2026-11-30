@@ -294,7 +294,13 @@ textarea {
   width: 100%;
 }
 
-.donut-front-scene {
+/* Neumorphic ring */
+.neo-ring-scene {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(17.5rem, 78vw);
+  height: min(17.5rem, 78vw);
   opacity: 0;
   transform: translateY(8px) scale(0.97);
   transition:
@@ -302,26 +308,115 @@ textarea {
     transform 480ms cubic-bezier(0.22, 1.15, 0.36, 1);
 }
 
-.donut-front-scene.donut-front-ready {
+.neo-ring-scene.neo-ring-ready {
   opacity: 1;
   transform: none;
 }
 
-.donut-front-shadow {
+.neo-ring-well {
   position: absolute;
-  left: 18%;
-  right: 18%;
-  bottom: 8%;
-  height: 14%;
+  inset: 4%;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(40, 20, 80, 0.28), transparent 72%);
-  filter: blur(12px);
+  background: color-mix(in srgb, var(--paper-deep) 55%, var(--card));
+  box-shadow:
+    inset 10px 12px 24px rgba(26, 35, 48, 0.12),
+    inset -8px -10px 22px rgba(255, 255, 255, 0.7);
   pointer-events: none;
 }
 
-.donut-front-svg {
+:root[data-theme="dark"] .neo-ring-well {
+  box-shadow:
+    inset 10px 12px 24px rgba(0, 0, 0, 0.45),
+    inset -6px -8px 18px rgba(255, 255, 255, 0.05);
+}
+
+.neo-ring-face {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 86%;
+  height: 86%;
+}
+
+.neo-ring-svg {
   display: block;
+  width: 100%;
+  height: 100%;
   overflow: visible;
+}
+
+.neo-ring-track-outer {
+  stroke: color-mix(in srgb, var(--paper-deep) 75%, #ffffff);
+}
+
+.neo-ring-track {
+  stroke: color-mix(in srgb, var(--card) 78%, var(--paper-deep));
+}
+
+.neo-ring-empty {
+  stroke: color-mix(in srgb, var(--muted) 35%, transparent);
+}
+
+:root[data-theme="dark"] .neo-ring-track-outer {
+  stroke: color-mix(in srgb, var(--paper-deep) 70%, #000000);
+}
+
+:root[data-theme="dark"] .neo-ring-track {
+  stroke: color-mix(in srgb, var(--card) 70%, #000000);
+}
+
+.neo-ring-arc {
+  transition:
+    stroke-width 180ms ease,
+    opacity 180ms ease;
+}
+
+.neo-ring-hub {
+  position: absolute;
+  inset: 27%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  border-radius: 50%;
+  padding: 0.75rem;
+  text-align: center;
+  background: color-mix(in srgb, var(--card) 82%, transparent);
+  box-shadow:
+    8px 10px 20px rgba(26, 35, 48, 0.1),
+    -6px -8px 18px rgba(255, 255, 255, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  pointer-events: none;
+}
+
+:root[data-theme="dark"] .neo-ring-hub {
+  box-shadow:
+    8px 10px 22px rgba(0, 0, 0, 0.4),
+    -4px -6px 14px rgba(255, 255, 255, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.neo-ring-hub-value {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 3.6vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.neo-ring-hub-hint {
+  max-width: 100%;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--muted);
 }
 
 .donut-slice {
@@ -412,7 +507,7 @@ textarea {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .donut-front-scene,
+  .neo-ring-scene,
   .donut-summary-card {
     opacity: 1;
     transform: none;
