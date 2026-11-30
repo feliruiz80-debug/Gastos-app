@@ -59,14 +59,14 @@ export function BottomNav({ tab, onChange }: { tab: AppTab; onChange: (tab: AppT
         </div>
       </div>
 
-      {/* Web / desktop: menú corto al costado (altura del contenido, no pantalla entera) */}
-      <div className="pointer-events-none fixed inset-y-0 left-0 z-30 hidden items-center pl-3 md:flex">
-        <div className="glass glass-strong pointer-events-auto w-[9.5rem] rounded-2xl p-1.5 shadow-[var(--shadow-nav)]">
-          <div className="relative flex flex-col gap-0.5">
+      {/* Web / desktop: menú al costado — ~mitad del ancho anterior, un poco más alto */}
+      <div className="pointer-events-none fixed inset-y-0 left-0 z-30 hidden items-center pl-2.5 md:flex">
+        <div className="glass glass-strong pointer-events-auto w-[5.5rem] rounded-2xl p-1.5 shadow-[var(--shadow-nav)]">
+          <div className="relative flex flex-col gap-1">
             <span
               aria-hidden="true"
-              className="nav-pill pointer-events-none absolute inset-x-0 top-0 z-0 h-10"
-              style={{ transform: `translateY(calc(${activeIndex} * (2.5rem + 0.125rem)))` }}
+              className="nav-pill pointer-events-none absolute inset-x-0 top-0 z-0 h-12"
+              style={{ transform: `translateY(calc(${activeIndex} * (3rem + 0.25rem)))` }}
             >
               <span
                 key={`side-${tab}`}
@@ -81,12 +81,12 @@ export function BottomNav({ tab, onChange }: { tab: AppTab; onChange: (tab: AppT
                   type="button"
                   aria-current={active ? "page" : undefined}
                   onClick={() => onChange(item.id)}
-                  className={`relative z-10 flex h-10 w-full items-center gap-2.5 rounded-xl px-2.5 transition-colors duration-300 ${
+                  className={`relative z-10 flex h-12 w-full flex-col items-center justify-center gap-0.5 rounded-xl transition-colors duration-300 ${
                     active ? "text-white" : "text-ink hover:bg-ink/8"
                   }`}
                 >
                   <TabIcon name={item.icon} size={18} />
-                  <span className="text-[13px] font-semibold tracking-tight">{item.label}</span>
+                  <span className="text-[10px] font-semibold tracking-tight">{item.label}</span>
                 </button>
               );
             })}
