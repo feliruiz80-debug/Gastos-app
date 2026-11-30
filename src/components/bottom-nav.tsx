@@ -20,7 +20,7 @@ export function BottomNav({ tab, onChange }: { tab: AppTab; onChange: (tab: AppT
       className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
       aria-label="Barra de tareas"
     >
-      <div className="glass pointer-events-auto relative grid w-full max-w-lg grid-cols-4 rounded-full p-1.5 shadow-[0_12px_40px_rgba(26,22,19,0.18)]">
+      <div className="glass glass-strong pointer-events-auto relative grid w-full max-w-lg grid-cols-4 rounded-full p-1.5 shadow-[var(--shadow-nav)]">
         <span
           aria-hidden="true"
           className="nav-pill pointer-events-none absolute inset-y-1.5 left-1.5 z-0 w-[calc((100%-0.75rem)/4)]"

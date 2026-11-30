@@ -9,7 +9,7 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
-const themeScript = `(function(){try{var t=localStorage.getItem("gastos-tema");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="dark"?"#100e0c":"#f6f1e8");}catch(e){}})();`;
+const themeScript = `(function(){try{var t=localStorage.getItem("gastos-tema");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="dark"?"#0b1118":"#eef3f7");}catch(e){}})();`;
 
 export const metadata: Metadata = {
   title: "Money Manager",
@@ -43,8 +43,8 @@ export const viewport: Viewport = {
   userScalable: false,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f1e8" },
-    { media: "(prefers-color-scheme: dark)", color: "#100e0c" },
+    { media: "(prefers-color-scheme: light)", color: "#eef3f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1118" },
   ],
 };
 
@@ -52,7 +52,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="es" className={inter.variable} suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#f6f1e8" />
+        <meta name="theme-color" content="#eef3f7" />
       </head>
       <body className="font-sans antialiased">
         <Script id="gastos-tema" strategy="beforeInteractive">
