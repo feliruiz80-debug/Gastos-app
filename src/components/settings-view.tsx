@@ -10,6 +10,7 @@ type SettingsViewProps = {
   syncing: boolean;
   cloudBusy: boolean;
   accountEmail: string;
+  accountName: string;
   onCurrencyChange: (currency: Currency) => void;
   onOpenCategories: () => void;
   onOpenAccounts: () => void;
@@ -17,13 +18,13 @@ type SettingsViewProps = {
   onExport: () => void;
   onImport: (file: File) => void;
   onSeed: () => void;
-  onLogout: () => void;
   onClear: () => void;
   onReset: () => void;
 };
 
 export function SettingsView(props: SettingsViewProps) {
   const fileRef = useRef<HTMLInputElement>(null);
+  const label = props.accountName || props.accountEmail || "Tu cuenta";
 
   return (
     <div className="mx-auto min-h-screen max-w-3xl px-4 py-6 pb-32 sm:px-6 sm:pt-10 sm:pb-32">
@@ -34,17 +35,15 @@ export function SettingsView(props: SettingsViewProps) {
 
       <section className="glass mt-6 rounded-3xl p-5">
         <h2 className="font-display text-2xl tracking-tight">Cuenta</h2>
-        <p className="mt-2 text-sm text-muted">{props.accountEmail}</p>
+        <p className="mt-2 text-sm font-medium">{label}</p>
+        {props.accountEmail && props.accountName ? (
+          <p className="mt-1 text-sm text-muted">{props.accountEmail}</p>
+        ) : null}
         <p className="mt-1 text-sm text-muted">
-          {props.cloudBusy ? "Guardando en la nube…" : "Tus datos se sincronizan con tu usuario."}
+          {props.cloudBusy
+            ? "Guardando en la nube…"
+            : "Tus datos se guardan en la base y se recuperan en otro dispositivo."}
         </p>
-        <button
-          type="button"
-          onClick={props.onLogout}
-          className="mt-4 rounded-full border border-line px-4 py-2 text-sm font-medium hover:bg-paper/70"
-        >
-          Cerrar sesión
-        </button>
       </section>
 
       <section className="glass mt-4 rounded-3xl p-5">

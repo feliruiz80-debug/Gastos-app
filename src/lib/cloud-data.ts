@@ -18,19 +18,22 @@ function asPayload(value: AppData | string): unknown {
   return value;
 }
 
-export async function loadUserData(userId: string): Promise<AppData | null> {
-  const rows = await sql<DataRow>("select payload, updated_at from user_data where user_id = $1 limit 1", [userId]);
+export async function loadViewerData(viewerId: string, stage: string): Promise<AppData | null> {
+  const rows = await sql<DataRow>(
+    "select payload, updated_at from viewer_data where viewer_id = $1 and stage = $2 limit 1",
+    [viewerId, stage],
+  );
   const row = rows[0];
   if (!row) return null;
   return sanitizeData(asPayload(row.payload));
 }
 
-export async function saveUserData(userId: string, data: AppData): Promise<void> {
+export async function saveViewerData(viewerId: string, stage: string, data: AppData): Promise<void> {
   await sql(
-    `insert into user_data (user_id, payload, updated_at)
-     values ($1, $2::jsonb, now())
-     on conflict (user_id) do update
+    `insert into viewer_data (viewer_id, stage, payload, updated_at)
+     values ($1, $2, $3::jsonb, now())
+     on conflict (viewer_id, stage) do update
      set payload = excluded.payload, updated_at = now()`,
-    [userId, JSON.stringify(data)],
+    [viewerId, stage, JSON.stringify(data)],
   );
 }
