@@ -2,56 +2,42 @@
 
 :root {
   color-scheme: light;
-  --paper: #eef3f7;
-  --paper-deep: #dde7ef;
+  --paper: #e8eef5;
+  --paper-deep: #d5dee8;
   --card: #ffffff;
-  --ink: #15202b;
-  --muted: #5b6b7a;
-  --line: #c8d5e1;
+  --ink: #1a2330;
+  --muted: #667788;
+  --line: #c5d0dc;
   --income: #0f8a52;
   --expense: #c2410c;
   --income-solid: #0f8a52;
   --expense-solid: #c2410c;
-  --grain: rgba(21, 32, 43, 0.035);
-  --glass-fill: color-mix(in srgb, var(--card) 28%, transparent);
-  --glass-fill-strong: color-mix(in srgb, var(--card) 46%, transparent);
-  --glass-edge: color-mix(in srgb, #ffffff 72%, transparent);
-  --glass-edge-soft: color-mix(in srgb, var(--ink) 10%, transparent);
-  --glass-shine: color-mix(in srgb, #ffffff 55%, transparent);
-  --shadow:
-    0 1px 0 color-mix(in srgb, #ffffff 55%, transparent),
-    0 10px 30px rgba(21, 32, 43, 0.08),
-    0 28px 64px rgba(21, 32, 43, 0.06);
-  --shadow-nav:
-    0 1px 0 color-mix(in srgb, #ffffff 70%, transparent),
-    0 14px 40px rgba(21, 32, 43, 0.16);
+  --grain: rgba(26, 35, 48, 0.03);
+  --glass-fill: rgba(255, 255, 255, 0.45);
+  --glass-fill-strong: rgba(255, 255, 255, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --shadow: 0 8px 32px rgba(26, 35, 48, 0.08);
+  --shadow-nav: 0 10px 40px rgba(26, 35, 48, 0.14);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #0b1118;
-  --paper-deep: #151d27;
-  --card: #1a2430;
-  --ink: #e8eef4;
-  --muted: #9aabba;
-  --line: #2c3a49;
+  --paper: #0c1219;
+  --paper-deep: #161e28;
+  --card: #1c2733;
+  --ink: #e9eef4;
+  --muted: #97a7b6;
+  --line: #2a3848;
   --income: #34d399;
   --expense: #fb923c;
   --income-solid: #047857;
   --expense-solid: #c2410c;
-  --grain: rgba(232, 238, 244, 0.03);
-  --glass-fill: color-mix(in srgb, var(--card) 34%, transparent);
-  --glass-fill-strong: color-mix(in srgb, var(--card) 52%, transparent);
-  --glass-edge: color-mix(in srgb, #ffffff 18%, transparent);
-  --glass-edge-soft: color-mix(in srgb, #ffffff 8%, transparent);
-  --glass-shine: color-mix(in srgb, #ffffff 14%, transparent);
-  --shadow:
-    0 1px 0 color-mix(in srgb, #ffffff 10%, transparent),
-    0 12px 36px rgba(0, 0, 0, 0.35),
-    0 28px 70px rgba(0, 0, 0, 0.28);
-  --shadow-nav:
-    0 1px 0 color-mix(in srgb, #ffffff 12%, transparent),
-    0 16px 44px rgba(0, 0, 0, 0.45);
+  --grain: rgba(233, 238, 244, 0.028);
+  --glass-fill: rgba(28, 39, 51, 0.55);
+  --glass-fill-strong: rgba(28, 39, 51, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --shadow-nav: 0 12px 40px rgba(0, 0, 0, 0.45);
 }
 
 @theme inline {
@@ -91,38 +77,25 @@ body {
   padding-top: env(safe-area-inset-top);
   background-color: var(--paper);
   background-image:
-    radial-gradient(42% 34% at 8% 6%, color-mix(in srgb, #7dd3c0 42%, transparent), transparent 70%),
-    radial-gradient(38% 32% at 92% 4%, color-mix(in srgb, #f0a57a 36%, transparent), transparent 68%),
-    radial-gradient(46% 40% at 78% 78%, color-mix(in srgb, #6ea8d8 28%, transparent), transparent 72%),
-    radial-gradient(36% 30% at 18% 88%, color-mix(in srgb, #e8d48a 22%, transparent), transparent 70%),
-    linear-gradient(165deg, color-mix(in srgb, var(--paper) 82%, #d7e6f2), var(--paper) 48%, color-mix(in srgb, var(--paper) 88%, #e8efe6)),
+    radial-gradient(900px 520px at 12% -8%, rgba(110, 160, 205, 0.48), transparent 60%),
+    radial-gradient(780px 480px at 92% 8%, rgba(165, 190, 155, 0.38), transparent 58%),
+    radial-gradient(700px 520px at 50% 110%, rgba(140, 165, 195, 0.32), transparent 55%),
+    linear-gradient(160deg, #eef3f9 0%, var(--paper) 45%, #dfe8f1 100%),
     radial-gradient(var(--grain) 0.7px, transparent 0.7px);
   background-attachment: fixed;
-  background-size: auto, auto, auto, auto, auto, 18px 18px;
+  background-size: auto, auto, auto, auto, 18px 18px;
   color: var(--ink);
   touch-action: pan-y;
 }
 
-body::before {
-  content: "";
-  pointer-events: none;
-  position: fixed;
-  inset: -12% -8%;
-  z-index: -1;
-  background:
-    radial-gradient(28% 22% at 30% 28%, color-mix(in srgb, #ffffff 45%, transparent), transparent 70%),
-    radial-gradient(24% 20% at 70% 55%, color-mix(in srgb, #9fd4c4 25%, transparent), transparent 72%);
-  filter: blur(28px);
-  animation: liquid-drift 18s ease-in-out infinite alternate;
-}
-
-@keyframes liquid-drift {
-  from {
-    transform: translate3d(-1.5%, -1%, 0) scale(1);
-  }
-  to {
-    transform: translate3d(2%, 1.5%, 0) scale(1.05);
-  }
+:root[data-theme="dark"] body {
+  background-image:
+    radial-gradient(900px 520px at 12% -8%, rgba(70, 110, 150, 0.28), transparent 60%),
+    radial-gradient(780px 480px at 92% 8%, rgba(80, 120, 100, 0.18), transparent 58%),
+    radial-gradient(700px 520px at 50% 110%, rgba(60, 90, 130, 0.2), transparent 55%),
+    linear-gradient(160deg, #101820 0%, var(--paper) 45%, #0a1016 100%),
+    radial-gradient(var(--grain) 0.7px, transparent 0.7px);
+  background-size: auto, auto, auto, auto, 18px 18px;
 }
 
 .modal-root {
@@ -146,69 +119,24 @@ body::before {
 
 article:not(.bg-ink),
 .glass {
-  position: relative;
-  isolation: isolate;
-  background:
-    linear-gradient(
-      155deg,
-      color-mix(in srgb, #ffffff 38%, transparent) 0%,
-      transparent 42%,
-      color-mix(in srgb, var(--ink) 4%, transparent) 100%
-    ),
-    var(--glass-fill);
-  border: 1px solid transparent;
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-border);
   box-shadow: var(--shadow);
-  backdrop-filter: blur(34px) saturate(1.9) brightness(1.06);
-  -webkit-backdrop-filter: blur(34px) saturate(1.9) brightness(1.06);
-}
-
-article:not(.bg-ink) {
-  overflow: hidden;
-}
-
-article:not(.bg-ink)::before,
-.glass::before {
-  content: "";
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(
-    145deg,
-    var(--glass-edge) 0%,
-    var(--glass-edge-soft) 28%,
-    color-mix(in srgb, var(--ink) 6%, transparent) 58%,
-    var(--glass-shine) 100%
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  opacity: 0.95;
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
 }
 
 .glass-strong {
-  background:
-    linear-gradient(
-      155deg,
-      color-mix(in srgb, #ffffff 48%, transparent) 0%,
-      transparent 45%,
-      color-mix(in srgb, var(--ink) 5%, transparent) 100%
-    ),
-    var(--glass-fill-strong);
-  backdrop-filter: blur(36px) saturate(1.85) brightness(1.05);
-  -webkit-backdrop-filter: blur(36px) saturate(1.85) brightness(1.05);
+  background: var(--glass-fill-strong);
+  border-color: color-mix(in srgb, var(--glass-border) 85%, #ffffff);
+  backdrop-filter: blur(22px) saturate(1.5);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
 }
 
 article.bg-ink {
   box-shadow:
-    inset 0 1px 0 color-mix(in srgb, #ffffff 22%, transparent),
-    0 14px 36px color-mix(in srgb, var(--ink) 28%, transparent);
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 10px 28px rgba(26, 35, 48, 0.22);
 }
 
 button,
@@ -222,19 +150,11 @@ select,
 input,
 textarea {
   color: var(--ink);
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, #ffffff 28%, transparent),
-      transparent 55%
-    ),
-    color-mix(in srgb, var(--card) 55%, transparent);
-  border-color: color-mix(in srgb, var(--ink) 12%, transparent);
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, #ffffff 35%, transparent),
-    0 1px 2px color-mix(in srgb, var(--ink) 4%, transparent);
-  backdrop-filter: blur(14px) saturate(1.3);
-  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  background: color-mix(in srgb, var(--card) 70%, transparent);
+  border-color: var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 :focus-visible {
@@ -499,10 +419,6 @@ textarea {
   }
 
   .nav-pill-face {
-    animation: none;
-  }
-
-  body::before {
     animation: none;
   }
 }
